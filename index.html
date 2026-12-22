@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-/Q/ZXvtgPbVgWj+HO21n9DSYSxdkU34q2f/289kJYno=' 'sha256-Bahuc78m/CfPpu6KaERQTCbz23t/zKC2VlYtu1WG0lI='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-heiOpU086qIwZfMFLq7g2G7L1J0jtDnrJ4QdN4Fuzso=' 'sha256-lYjXo12w1KQ5ynxJUaTtWe3jdqb00I3ETtos+SLnjIU='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FlySheet</title>
 <meta name="flysheet" content="web">
 <meta name="description" content="Array angles and rigging data from a Soundvision report, for the crew. Not an official L-Acoustics app.">
@@ -108,7 +108,7 @@ self.FlyLink = (() => {
   const NUMS = ['kg', 'top', 'base', 'site', 'rsite', 'bsite', 'az', 'x', 'y', 'gap', 'w'];
   const pick = (o, keys) => Object.fromEntries(keys.map(k => [k, num(o[k])]));
   const clean = d => {
-    const sources = list(d.sources, 500).map(s => ({id: str(s.id), name: str(s.name), group: str(s.group), conf: str(s.conf), lay: str(s.lay), ...pick(s, NUMS),
+    const sources = list(d.sources, 500).map(s => ({id: str(s.id), name: str(s.name), group: str(s.group), conf: str(s.conf), lay: str(s.lay), ...(num(s.edge) === null ? {} : {edge: s.edge}), ...pick(s, NUMS),
       items: list(s.items, 200).map(i => ({k: i.k === 'rig' ? 'rig' : 'cab', model: str(i.model), pan: str(i.pan), side: str(i.side), rear: i.rear === true, joint: num(i.joint), ...(num(i.col) > 0 && i.col <= 20 ? {col: Math.floor(i.col)} : {}), ...(i.k === 'rig' ? {} : {n: num(i.n)})})),
       points: list(s.points, 50).map(p => ({end: str(p.end), ...pick(p, ['x', 'y', 'z', 'kg', 'hole']), ...(p.tag ? {tag: str(p.tag)} : {})}))}));
     if (!sources.length) throw Error('link');
@@ -133,7 +133,7 @@ self.FlyLink = (() => {
 <script>
 {
 /* Versão do app: aparece no rodapé. Subir a cada publicação. */
-const VERSION = '1.1.1';
+const VERSION = '1.1.2';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 /* Projetos salvos antes da versão 1.0 têm X e Y com o sinal trocado em relação ao Soundvision; ax: 1 marca os corrigidos aqui.
@@ -245,6 +245,7 @@ const WORDS = {
   "Total weight": ["Peso total", "Peso total"],
   "Position and aiming": ["Posição e aiming", "Posición y aiming"],
   "Tape at the lowest corner of the last enclosure (front bottom edge)": ["Trena na quina mais baixa da última caixa (borda inferior da frente)", "Cinta métrica en la esquina más baja de la última caja (borde inferior frontal)"],
+  "This array has a pullback. The PDF report does not name the accessory it uses. Check in Soundvision.": ["Este array tem pullback. O relatório em PDF não diz qual acessório ele usa. Confira no Soundvision.", "Este array tiene pullback. El informe en PDF no dice qué accesorio usa. Comprobar en Soundvision."],
   "Tape at the front bottom edge of the last enclosure": ["Trena na borda inferior da frente da última caixa", "Cinta métrica en el borde inferior frontal de la última caja"],
   "hole {0}": ["furo {0}", "agujero {0}"],
   "Bumper holes: check in Soundvision.": ["Furos do bumper: conferir no Soundvision.", "Agujeros del bumper: comprobar en Soundvision."],
@@ -329,6 +330,12 @@ let ticks = load('montagem.ticks.v1', {}), err = '', ask = false, warned = false
 const sub = i => /^(KS|SB|CS)\d/.test(i.model), subby = i => i.k === 'rig' || sub(i) || /-SB$|\bSUB\b/i.test(i.model);
 /* XML (x, altura, z) para a tela do Soundvision: X = -x, Y = z, Z = altura. Conferido por print do Soundvision. */
 const xy = p => p ? {x: -p[0] || 0, y: p[2] || 0} : {x: null, y: null};
+/* Bottom trim é o Bottom elevation do arquivo. Só quando a última caixa passa de -90 graus vale o Top Z dela, que é o valor da tela do Soundvision.
+   z = [{hi, site}] das caixas em ordem, com site negativo para baixo. */
+function lastEdge(z) {
+  const e = z[z.length - 1];
+  return e && e.hi !== null && e.site !== null && Math.round(e.site * 10) < -900 ? {edge: e.hi} : {};
+}
 /* Dá nome a cada ponto pela posição. m = [{p: [x, altura, z] do XML, kg, hole, tag}], azimute em graus. */
 function ends(m, deg, pull, named) {
   const pt = (q, end) => ({end, ...xy(q.p), z: q.p?.[1] ?? null, kg: q.kg, hole: q.hole, ...(q.tag ? {tag: q.tag} : {})});
@@ -403,12 +410,12 @@ function report({out, tree}) {
   /* Fonte = nó dos marcadores que tem "Physical configuration" dentro; o caminho até ela é o grupo. */
   const path = []; const walk = (l, p) => l.forEach(n => n.kids.some(k => k.t === 'Physical configuration') ? path.push({name: n.t.trim(), group: p.join('/')}) : walk(n.kids, [...p, n.t.trim()])); walk(tree, []);
   if (path.length !== S.length || path.some((p, i) => p.name !== S[i].name)) throw Error(BAD);
-  const named = p => p.some(q => /pullback/i.test(q.label)) ? p.map(q => /pullback/i.test(q.label) ? 'pullback' : 'main') : p.map(q => ({'Front left': 'left', 'Front right': 'right', Front: 'front', Rear: 'rear'})[q.label] || '');
+  const named = p => p.map(q => ({'Front left': 'left', 'Front right': 'right', Front: 'front', Rear: 'rear', Pullback: 'pullback'})[q.label] || '');
   const seen = {};
   const sources = S.map((s, i) => {
     const F = s.f, c = /^(vertical|horizontal), (flown|stacked)/.exec(F.Configuration || ''), w = /\b(HF|vent) (left|right|up|down)\b/i.exec(F.Configuration || ''), up = c && c[1] === 'vertical' && c[2] === 'stacked';
     /* "#3" ou, em bloco, "C2 #1" = coluna 2, caixa 1. "KS28_C" = caixa cardioide, virada para trás (igual ao _cardioid do XML). */
-    const rows = s.rows.map(r => { const m = /^(?:C(\d+) )?#(\d+)$/.exec(r['#']) || []; return {c: +(m[1] || 0), k: +m[2], model: (r.Type || '').replace(/_C$/, ''), rear: /_C$/.test(r.Type || ''), joint: n1(r.Angles), pan: r.Panflex || '', h: len(r['Top Z']) - len(r['Bottom Z'])}; }).sort((a, b) => a.c - b.c || a.k - b.k).map((r, i) => ({...r, n: i + 1}));
+    const rows = s.rows.map(r => { const m = /^(?:C(\d+) )?#(\d+)$/.exec(r['#']) || []; return {c: +(m[1] || 0), k: +m[2], model: (r.Type || '').replace(/_C$/, ''), rear: /_C$/.test(r.Type || ''), joint: n1(r.Angles), pan: r.Panflex || '', z: {hi: len(r['Top Z']), site: n1(r.Site)}, h: len(r['Top Z']) - len(r['Bottom Z'])}; }).sort((a, b) => a.c - b.c || a.k - b.k).map((r, i) => ({...r, n: i + 1}));
     const ncol = Math.max(1, ...rows.map(r => r.c)), whole = rows.every((r, i) => r.k === (i && rows[i - 1].c === r.c ? rows[i - 1].k + 1 : 1) && r.c === (i && rows[i - 1].c !== r.c ? rows[i - 1].c + 1 : i ? rows[i - 1].c : ncol > 1 ? 1 : r.c));
     if (!c || !F.Position || s.tabs < 1 || !rows.length || !whole || rows.some(r => !r.model) || s.pts.length !== (n1(F['# motors']) || 0) || s.kgs.length !== s.pts.length) throw Error(BAD);
     const side = w ? (w[1].toLowerCase() === 'hf' ? 'HF ' : 'Vent ') + w[2][0].toUpperCase() + w[2].slice(1).toLowerCase() : '';
@@ -422,7 +429,7 @@ function report({out, tree}) {
     const row = c[1] === 'horizontal' && rows.every(r => sub(r)), lay = row && w0 ? rows[0].h > w0 / (ncol > 1 ? ncol : rows.length) ? 'end' : 'side' : '';
     const id = path[i].group + '/' + s.name; seen[id] = (seen[id] || 0) + 1;
     return {id: id + (seen[id] > 1 ? '#' + seen[id] : ''), name: s.name || 'No name', group: path[i].group, conf: c[1] + '_' + c[2] + (side ? '_' + side.toLowerCase().replace(' ', '') : ''), lay,
-      items: up ? [...rig, ...cabs].reverse() : [...rig, ...cabs], kg: wt(F['Total weight']), w: w0, top: fl ? p[2] : null, base: len(F['Bottom elevation']), site: n1(F['Top site']), rsite: fl && F.Bumper ? n1(F.Site) : null, bsite: n1(F['Bottom site']), az, x: p[0], y: p[1],
+      items: up ? [...rig, ...cabs].reverse() : [...rig, ...cabs], kg: wt(F['Total weight']), w: w0, top: fl ? p[2] : null, base: len(F['Bottom elevation']), ...(fl ? lastEdge(rows.map(r => r.z)) : {}), site: n1(F['Top site']), rsite: fl && F.Bumper ? n1(F.Site) : null, bsite: n1(F['Bottom site']), az, x: p[0], y: p[1],
       /* O nome de cada ponto vem escrito no relatório ("Front left"); com polegadas inteiras a posição não basta para deduzir. */
       ...ends(s.pts.map((q, k) => { const v = n3(q.v); return {p: [-v[0], v[2], v[1]], kg: wt(s.kgs[k]), hole: null, tag: q.tag}; }), az, false, named(s.pts))};
   });
@@ -469,7 +476,7 @@ function parse(text) {
 
     let id = tx(s, 'uid') || tx(s, 'name'); seen[id] = (seen[id] || 0) + 1; if (seen[id] > 1) id += '#' + seen[id];
     return {id, name: tx(s, 'name') || 'No name', group: s.getAttribute('groupName') || '', conf, lay, items, kg: num(s, 'mechanics/totalWeight'), w: vec(s, 'mechanics/dimensions')?.[0] ?? null,
-      top: up || /stacked/.test(conf) ? null : vec(s, 'deployment/position')?.[1] ?? null, base: num(s, 'deployment/bottomElevation'), site: num(s, 'deployment/topSite'), rsite: /flown/.test(conf) && els(s)[0]?.tagName === 'rigging' && num(els(s)[0], 'pose/site') !== null ? -num(els(s)[0], 'pose/site') || 0 : null, bsite: num(s, 'deployment/bottomSite'), az: num(s, 'deployment/azimuth'), ...xy(vec(s, 'deployment/position')), ...hoist(s)};
+      top: up || /stacked/.test(conf) ? null : vec(s, 'deployment/position')?.[1] ?? null, base: num(s, 'deployment/bottomElevation'), ...(/flown/.test(conf) ? lastEdge(els(s).filter(e => e.tagName === 'enclosure').map(e => ({hi: num(e, 'pose/topZ'), site: num(e, 'pose/site') === null ? null : -num(e, 'pose/site')}))) : {}), site: num(s, 'deployment/topSite'), rsite: /flown/.test(conf) && els(s)[0]?.tagName === 'rigging' && num(els(s)[0], 'pose/site') !== null ? -num(els(s)[0], 'pose/site') || 0 : null, bsite: num(s, 'deployment/bottomSite'), az: num(s, 'deployment/azimuth'), ...xy(vec(s, 'deployment/position')), ...hoist(s)};
   }).filter(s => s.items.some(i => i.k === 'cab'));
   if (!sources.length) throw Error('No enclosure found in this file.');
   /* Amostra dos campos da maior source voada, para conferir o formato do arquivo */
@@ -604,12 +611,12 @@ function rigging(s) {
   const big = (t, v, d, u, note) => v == null ? '' : '<div class="big"><span>' + t + (note ? '<small>' + T(note) + '</small>' : '') + '</span><strong>' + (u === len ? dist(v) : fx(v, d) + u) + '</strong></div>';
   const dir = v => v == null || Math.abs(v) < .05 ? 'Level' : v < 0 ? 'Down' : 'Up';
   $('#main').innerHTML = unitBar() + top.map(i => '<p class="bump">' + esc(i.model) + '</p>').join('') +
-    (P.from === 'pdf' && top.length ? '<p class="m">' + T('The PDF report does not list every accessory (A-TILT, A15-RIGBAR, L1-BUMP). Check in Soundvision.') + '</p>' : '') +
+    (P.from === 'pdf' && p.some(m => m.end === 'pullback') ? '<p class="pf">' + T('This array has a pullback. The PDF report does not name the accessory it uses. Check in Soundvision.') + '</p>' : P.from === 'pdf' && top.length ? '<p class="m">' + T('The PDF report does not list every accessory (A-TILT, A15-RIGBAR, L1-BUMP). Check in Soundvision.') + '</p>' : '') +
     (p.length ? '<h2>' + (p.length === 1 ? 'Single pick point' : 'Pick points') + '</h2>' : fl ? '<p>' + T('This file has no pick points for this array.') + '</p>' : '') + (p.some(m => m.end === 'left') ? '<p class="m">' + T('Left and right as seen from the audience.') + '</p>' : '') +
     p.map((m, i) => '<div class="pt"><span><b>' + (m.end === 'front' ? T('Front') : m.end === 'rear' ? T('Rear') : m.end === 'main' ? hole(m).slice(2).replace(/^./, c => c.toUpperCase()) || T('Point {0}', 1) : m.end === 'pullback' ? T('Pullback') + (m.tag ? ', ' + esc(m.tag) : '') : m.end === 'left' ? T('Left') : m.end === 'right' ? T('Right') : p.length === 1 ? hole(m) ? '' : T('Load') : T('Point {0}', i + 1)) + (m.end === 'main' || m.end === 'pullback' ? '' : m.end || p.length > 1 ? hole(m) : hole(m).slice(2).replace(/^./, c => c.toUpperCase())) + '</b>' +
       (m.x == null ? '' : 'X ' + dist(m.x, true) + '&ensp;Y ' + dist(m.y, true) + '<br>Z ' + dist(m.z)) + '</span><strong>' + (m.kg == null ? '–' : nf(m.kg * U.w, 0) + ' ' + esc(U.wt)) + '</strong></div>').join('') +
     big(T('Between points'), s.gap, 2, len, 'Horizontal distance') + (s.kg == null ? '' : '<div class="big"><span>' + T('Total weight') + '</span><strong>' + nf(s.kg * U.w, 0) + ' ' + esc(U.wt) + '</strong></div>') +
-    '<h2>Trim</h2>' + (fl ? big('Top trim', s.top, 2, len) : '') + big('Bottom trim', s.base, 2, len,
+    '<h2>Trim</h2>' + (fl ? big('Top trim', s.top, 2, len) : '') + big('Bottom trim', s.edge ?? s.base, 2, len,
       /* No XML a altura é a da borda inferior da frente da última caixa; só é a quina mais baixa se ela aponta para baixo. */
       !fl ? '' : s.bsite < 0 ? 'Tape at the lowest corner of the last enclosure (front bottom edge)' : 'Tape at the front bottom edge of the last enclosure') +
     '<h2>Site angle</h2>' + (s.rsite != null && s.site != null && Math.abs(s.rsite - s.site) > .05 ? big('Bumper site', s.rsite, 1, '°', dir(s.rsite)) : '') + big('Top site', s.site, 1, '°', dir(s.site)) + big('Bottom site', s.bsite, 1, '°', dir(s.bsite)) +

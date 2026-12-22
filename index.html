@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-heiOpU086qIwZfMFLq7g2G7L1J0jtDnrJ4QdN4Fuzso=' 'sha256-lYjXo12w1KQ5ynxJUaTtWe3jdqb00I3ETtos+SLnjIU='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-heiOpU086qIwZfMFLq7g2G7L1J0jtDnrJ4QdN4Fuzso=' 'sha256-ODySClgeFrOpsrVd29R+O6MNrbNbzHqTVf+bcgbWbcE='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FlySheet</title>
 <meta name="flysheet" content="web">
 <meta name="description" content="Array angles and rigging data from a Soundvision report, for the crew. Not an official L-Acoustics app.">
@@ -133,7 +133,7 @@ self.FlyLink = (() => {
 <script>
 {
 /* Versão do app: aparece no rodapé. Subir a cada publicação. */
-const VERSION = '1.1.2';
+const VERSION = '1.1.3';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 /* Projetos salvos antes da versão 1.0 têm X e Y com o sinal trocado em relação ao Soundvision; ax: 1 marca os corrigidos aqui.
@@ -286,7 +286,7 @@ const dist = (v, bare) => { const U = units(); return U.len ? fx(v, 2) + (bare ?
 const unitBar = () => native() ? '<div id="unit" role="group" aria-label="' + T('Units') + '">' + [['m', 'm, kg'], ['ft', 'ft, lb']].map(([u, t]) => '<button data-unit="' + u + '" aria-pressed="' + (feet() === (u === 'ft')) + '">' + t + '</button>').join('') + '</div>' : '';
 function setUnit(u) {
   save(UNITS, {key: unitKey(), unit: u});
-  if (P !== PUB && !P.example) { P.unit = u; save('montagem.local.v4', {stamp, P}); link = ''; }
+  if (P !== PUB && !P.example) { P.unit = u; keep({stamp, P}); link = ''; }
   else if (P.example) P.unit = u;
 }
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" aria-hidden="true"><path d="M4 8l8 8 8-8"/></svg>';
@@ -308,19 +308,26 @@ const EXAMPLE = {ax: 3, name: 'Example', example: true, sources: [fly('Main L', 
 /* WEB = versão hospedada (flysheet-web, gerada por build.py): o projeto vem dentro do link (#p=...), não de #proj. */
 const WEB = !!$('meta[name="flysheet"]');
 let PUB = WEB ? null : axes(JSON.parse($('#proj').textContent)), token = '', broken = false, link = '', offline = false;
+/* Projeto aberto pelo SE. No site vale só para a aba (recarregar não perde), então o endereço sem link abre sempre limpo. */
+const LOCAL = 'montagem.local.v4';
+const keep = v => { if (!WEB) return save(LOCAL, v); try { sessionStorage.setItem(LOCAL, JSON.stringify(v)); return true; } catch (e) { return false; } };
+const kept = () => { if (!WEB) return load(LOCAL, null); try { return JSON.parse(sessionStorage.getItem(LOCAL)); } catch (e) { return null; } };
+const drop = () => { try { (WEB ? sessionStorage : localStorage).removeItem(LOCAL); } catch (e) {} };
 const stamp = PUB ? PUB.stamp : '';
 const tokenOf = () => WEB && location.hash.startsWith('#p=') ? location.hash.slice(3).split('&')[0] || '-' : '';
 /* Abre o projeto que está no endereço. Link cortado ou alterado não abre: nunca mostrar ângulo de link com defeito. */
 function openLink() {
   token = tokenOf(); broken = false; PUB = null;
   if (!token) return;
-  try { PUB = axes(FlyLink.decode(token)); save('flysheet.crew.v1', token); } catch (x) { broken = true; }
+  try { PUB = axes(FlyLink.decode(token)); } catch (x) { broken = true; }
 }
 if (WEB) {
-  if (!tokenOf() && !load('montagem.local.v4', null)) { const t = load('flysheet.crew.v1', ''); if (t) history.replaceState(null, '', '#p=' + t + '&v=' + (location.hash.slice(1) || 'lista')); }
+  /* Até a 1.1.2 o último projeto ficava guardado no aparelho e abria sozinho. */
+  try { localStorage.removeItem(LOCAL); localStorage.removeItem('flysheet.crew.v1'); } catch (e) {}
+  if (!location.hash) drop();
   openLink();
 }
-const local = load('montagem.local.v4', null); if (local) axes(local.P);
+const local = kept(); if (local) axes(local.P);
 let P = !token && local && local.stamp === stamp ? local.P : PUB || EXAMPLE;
 let pubApi = null, asking = false, busy = false, note = '';
 const when = t => new Date(t).toLocaleString('en-GB', {day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'});
@@ -531,7 +538,7 @@ const share = () => link ? '<p>' + T('The crew link for {0} is ready. If the pro
 /* O nome fica no alto da página, sempre visível para o SE, e aparece no cabeçalho enquanto é digitado */
 const design = () => '<label class="fld">Design by<input id="seIn" maxlength="60" autocomplete="name" value="' + esc(P.se) + '"></label><p id="seErr" role="alert" hidden>' + T('Type your name in Design by to create the link.') + '</p>';
 function typeName(v) {
-  P.se = v.trim(); save('montagem.se.v1', P.se); save('montagem.local.v4', {stamp, P}); link = '';
+  P.se = v.trim(); save('montagem.se.v1', P.se); keep({stamp, P}); link = '';
   $('#se').hidden = !P.se; $('#se').textContent = 'Design by ' + P.se; $('#seErr').hidden = true; $('#share').innerHTML = share();
 }
 function makeLink() {
@@ -600,6 +607,7 @@ function array(s) {
    L1-BAR: 0 e 1 = 1 e 2, fixos no Soundvision.
    A15-BUMP+MBAR: 0 e 16 = 0 e 16. M-BUMP com MBAR invertido: 16 e 0 = 16 e 0; os números acompanham a inversão.
    A15-BUMP: 14 = 14; o segundo ponto é o Pullback, que o Soundvision mostra com letra (F) e o XML com 0.
+   Pullback 1 é campo fixo no Soundvision (em cinza, sem escolha): a tela mostra só Pullback.
    KS28-BUMP: o Soundvision oferece EXT ou INT; 0 e 3 = EXT (print), 1 e 2 = INT (0.65 m entre pontos).
    K1-BUMP e BUMP2 (V-DOSC) não têm escolha de furo. Nos outros bumpers o app manda conferir no Soundvision. */
 const HOLES = [[/^K2-BUMP \+ 1xK2-BAR/, 1], [/^K2-BUMP \+ 2xK2-BAR/, 1, 21], [/^L2-BAR hole/, 1], [/^L1-BAR$/, 1], [/^K3-BUMP \+ 1xK3-BAR hole/, 1], [/^M-BUMP\+MBAR/, 0], [/^A15-BUMP(\+MBAR)?$/, 0]], FIXED = /^(K1-BUMP|BUMP2)\b/;
@@ -613,7 +621,7 @@ function rigging(s) {
   $('#main').innerHTML = unitBar() + top.map(i => '<p class="bump">' + esc(i.model) + '</p>').join('') +
     (P.from === 'pdf' && p.some(m => m.end === 'pullback') ? '<p class="pf">' + T('This array has a pullback. The PDF report does not name the accessory it uses. Check in Soundvision.') + '</p>' : P.from === 'pdf' && top.length ? '<p class="m">' + T('The PDF report does not list every accessory (A-TILT, A15-RIGBAR, L1-BUMP). Check in Soundvision.') + '</p>' : '') +
     (p.length ? '<h2>' + (p.length === 1 ? 'Single pick point' : 'Pick points') + '</h2>' : fl ? '<p>' + T('This file has no pick points for this array.') + '</p>' : '') + (p.some(m => m.end === 'left') ? '<p class="m">' + T('Left and right as seen from the audience.') + '</p>' : '') +
-    p.map((m, i) => '<div class="pt"><span><b>' + (m.end === 'front' ? T('Front') : m.end === 'rear' ? T('Rear') : m.end === 'main' ? hole(m).slice(2).replace(/^./, c => c.toUpperCase()) || T('Point {0}', 1) : m.end === 'pullback' ? T('Pullback') + (m.tag ? ', ' + esc(m.tag) : '') : m.end === 'left' ? T('Left') : m.end === 'right' ? T('Right') : p.length === 1 ? hole(m) ? '' : T('Load') : T('Point {0}', i + 1)) + (m.end === 'main' || m.end === 'pullback' ? '' : m.end || p.length > 1 ? hole(m) : hole(m).slice(2).replace(/^./, c => c.toUpperCase())) + '</b>' +
+    p.map((m, i) => '<div class="pt"><span><b>' + (m.end === 'front' ? T('Front') : m.end === 'rear' ? T('Rear') : m.end === 'main' ? hole(m).slice(2).replace(/^./, c => c.toUpperCase()) || T('Point {0}', 1) : m.end === 'pullback' ? T('Pullback') + (m.tag && m.tag !== '1' ? ', ' + esc(m.tag) : '') : m.end === 'left' ? T('Left') : m.end === 'right' ? T('Right') : p.length === 1 ? hole(m) ? '' : T('Load') : T('Point {0}', i + 1)) + (m.end === 'main' || m.end === 'pullback' ? '' : m.end || p.length > 1 ? hole(m) : hole(m).slice(2).replace(/^./, c => c.toUpperCase())) + '</b>' +
       (m.x == null ? '' : 'X ' + dist(m.x, true) + '&ensp;Y ' + dist(m.y, true) + '<br>Z ' + dist(m.z)) + '</span><strong>' + (m.kg == null ? '–' : nf(m.kg * U.w, 0) + ' ' + esc(U.wt)) + '</strong></div>').join('') +
     big(T('Between points'), s.gap, 2, len, 'Horizontal distance') + (s.kg == null ? '' : '<div class="big"><span>' + T('Total weight') + '</span><strong>' + nf(s.kg * U.w, 0) + ' ' + esc(U.wt) + '</strong></div>') +
     '<h2>Trim</h2>' + (fl ? big('Top trim', s.top, 2, len) : '') + big('Bottom trim', s.edge ?? s.base, 2, len,
@@ -713,7 +721,7 @@ $('#main').addEventListener('click', e => {
   if (D.go) return go(D.go);
   if ('all' in D) { const o = !$('.g[open]'); document.querySelectorAll('.g').forEach(g => { g.open = o; }); return; }
   if ('open' in D) return $('#file').click();
-  if ('ex' in D) { P = PUB || EXAMPLE; note = ''; asking = false; try { localStorage.removeItem('montagem.local.v4'); if (WEB) localStorage.removeItem('flysheet.crew.v1'); } catch (x) {} link = ''; err = ''; render(); return scrollTo(0, 0); }
+  if ('ex' in D) { P = PUB || EXAMPLE; note = ''; asking = false; drop(); link = ''; err = ''; render(); return scrollTo(0, 0); }
   if ('copy' in D) { const r = getSelection(); r.selectAllChildren($('pre')); navigator.clipboard?.writeText(P.dump).then(() => { b.textContent = T('Copied'); }, () => { b.textContent = T('Text selected: copy it from the phone menu'); }); return; }
   if (D.j) { const j = joints(s)[D.j]; if (on(j)) delete ticks[j.key]; else ticks[j.key] = j.sig; warned = !save('montagem.ticks.v1', ticks); }
   if ('link' in D) return makeLink();
@@ -730,7 +738,7 @@ $('#main').addEventListener('click', e => {
 $('#main').addEventListener('input', e => { if (e.target.id === 'seIn') WEB ? typeName(e.target.value) : se = e.target.value; });
 $('#file').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try { P = /\.pdf$/i.test(f.name) || f.type === 'application/pdf' ? report(await pdfText(await f.arrayBuffer())) : parse(await f.text()); P.unit ||= load(UNITS, {}).unit; if (WEB) { P.se = load('montagem.se.v1', ''); PUB = null; token = ''; broken = false; link = ''; history.replaceState(null, '', '#lista'); } err = save('montagem.local.v4', {stamp, P}) ? '' : 'Project open, but it could not be saved on this phone.'; } catch (x) { err = x.message; }
+  try { P = /\.pdf$/i.test(f.name) || f.type === 'application/pdf' ? report(await pdfText(await f.arrayBuffer())) : parse(await f.text()); P.unit ||= load(UNITS, {}).unit; if (WEB) { P.se = load('montagem.se.v1', ''); PUB = null; token = ''; broken = false; link = ''; history.replaceState(null, '', '#lista'); } err = keep({stamp, P}) ? '' : 'Project open, but it could not be saved on this phone.'; } catch (x) { err = x.message; }
   note = ''; asking = false; se = null;
   render(); scrollTo(0, 0);
 });

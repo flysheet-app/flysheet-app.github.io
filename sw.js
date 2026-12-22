@@ -1,5 +1,5 @@
 /* Guarda a página para abrir sem internet. Com internet, busca sempre a versão nova. O projeto fica no link e nunca passa por aqui. */
-const CACHE = 'flysheet-870d70a12d', FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'flysheet-ca5468f518', FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('flysheet-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

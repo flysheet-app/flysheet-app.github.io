@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-/Q/ZXvtgPbVgWj+HO21n9DSYSxdkU34q2f/289kJYno=' 'sha256-oZYLGySGZrXwmM0Adgn1j/z1Ah0FGXGqQB5JnbP63dI='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-/Q/ZXvtgPbVgWj+HO21n9DSYSxdkU34q2f/289kJYno=' 'sha256-Bahuc78m/CfPpu6KaERQTCbz23t/zKC2VlYtu1WG0lI='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FlySheet</title>
 <meta name="flysheet" content="web">
 <meta name="description" content="Array angles and rigging data from a Soundvision report, for the crew. Not an official L-Acoustics app.">
@@ -133,7 +133,7 @@ self.FlyLink = (() => {
 <script>
 {
 /* Versão do app: aparece no rodapé. Subir a cada publicação. */
-const VERSION = '1.1';
+const VERSION = '1.1.1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 /* Projetos salvos antes da versão 1.0 têm X e Y com o sinal trocado em relação ao Soundvision; ax: 1 marca os corrigidos aqui.
@@ -171,10 +171,10 @@ const WORDS = {
   "Example with fictional values. Do not use on site.": ["Exemplo com valores fictícios. Não use na montagem.", "Ejemplo con valores ficticios. No usar en el montaje."],
   "Published to the crew on {0}": ["Publicado para a equipe em {0}", "Publicado para el equipo el {0}"],
   "Open on this device only": ["Aberto só neste aparelho", "Abierto solo en este dispositivo"],
-  "XML exported on {0}": ["XML exportado em {0}", "XML exportado el {0}"],
+  "Exported on {0}": ["Exportado em {0}", "Exportado el {0}"],
   "No group": ["Sem grupo", "Sin grupo"],
   "Some angles are missing in this file. Check in Soundvision.": ["Faltam ângulos neste arquivo. Confira no Soundvision.", "Faltan ángulos en este archivo. Comprobar en Soundvision."],
-  "This XML uses {0}. This app has only been checked with m and kg.": ["Este XML usa {0}. O app só foi conferido com m e kg.", "Este XML usa {0}. La app solo se ha comprobado con m y kg."],
+  "This file uses {0}. This app has only been checked with m and kg.": ["Este arquivo usa {0}. O app só foi conferido com m e kg.", "Este archivo usa {0}. La app solo se ha comprobado con m y kg."],
   "Collapse all": ["Recolher tudo", "Contraer todo"],
   "Expand all": ["Expandir tudo", "Expandir todo"],
   "on end": ["on end, em pé lado a lado", "on end, de pie lado a lado"],
@@ -254,7 +254,7 @@ const WORDS = {
   "The PDF report does not list every accessory (A-TILT, A15-RIGBAR, L1-BUMP). Check in Soundvision.": ["O relatório em PDF não lista todos os acessórios (A-TILT, A15-RIGBAR, L1-BUMP). Confira no Soundvision.", "El informe en PDF no lista todos los accesorios (A-TILT, A15-RIGBAR, L1-BUMP). Comprobar en Soundvision."],
   "PDF report saved on {0}": ["Relatório em PDF salvo em {0}", "Informe en PDF guardado el {0}"],
   "This PDF is not a report saved by Soundvision.": ["Este PDF não é um relatório salvo pelo Soundvision.", "Este PDF no es un informe guardado por Soundvision."],
-  "This report could not be read completely. Use the XML or check in Soundvision.": ["Não deu para ler este relatório por completo. Use o XML ou confira no Soundvision.", "No se pudo leer este informe por completo. Usar el XML o comprobar en Soundvision."],
+  "This report could not be read completely. Check in Soundvision.": ["Não deu para ler este relatório por completo. Confira no Soundvision.", "No se pudo leer este informe por completo. Comprobar en Soundvision."],
   "This report uses units that FlySheet does not read. Use m or ft.in, and kg or lb.": ["Este relatório usa unidades que o FlySheet não lê. Use m ou ft.in, e kg ou lb.", "Este informe usa unidades que FlySheet no lee. Usar m o ft.in, y kg o lb."],
   "File fields": ["Campos do arquivo", "Campos del archivo"],
   "Sample of the largest flown array": ["Amostra do maior array voado", "Muestra del mayor array volado"],
@@ -264,9 +264,9 @@ const WORDS = {
   "Project open, but it could not be saved on this phone.": ["Projeto aberto, mas não deu para salvar neste celular.", "Proyecto abierto, pero no se pudo guardar en este teléfono."],
   "Published. The page will reload.": ["Publicado. A página vai recarregar.", "Publicado. La página se va a recargar."],
   "Could not publish. The crew still sees the previous project.": ["Não deu para publicar. A equipe continua vendo o projeto anterior.", "No se pudo publicar. El equipo sigue viendo el proyecto anterior."],
-  "This file is not an XML. Save the project report from Soundvision as PDF. A Soundvision XML export also works.": ["Este arquivo não é um XML. Salve o relatório do projeto no Soundvision em PDF. O XML exportado do Soundvision também funciona.", "Este archivo no es un XML. Guardar el informe del proyecto de Soundvision en PDF. El XML exportado de Soundvision también funciona."],
-  "This XML is not a project exported from Soundvision.": ["Este XML não é um projeto exportado do Soundvision.", "Este XML no es un proyecto exportado de Soundvision."],
-  "No enclosure found in this XML.": ["Nenhuma caixa encontrada neste XML.", "No se encontró ninguna caja en este XML."]
+  "This file could not be read. Import the project report saved by Soundvision as PDF.": ["Não deu para ler este arquivo. Importe o relatório do projeto salvo pelo Soundvision em PDF.", "No se pudo leer este archivo. Importar el informe del proyecto guardado por Soundvision en PDF."],
+  "This file is not a project from Soundvision.": ["Este arquivo não é um projeto do Soundvision.", "Este archivo no es un proyecto de Soundvision."],
+  "No enclosure found in this file.": ["Nenhuma caixa encontrada neste arquivo.", "No se encontró ninguna caja en este archivo."]
 };
 let lang = load('montagem.idioma.v1', 'en'); if (!Object.hasOwn(LANGS, lang)) lang = 'en';
 const T = (k, ...a) => ((lang === 'en' ? k : WORDS[k]?.[lang === 'pt' ? 0 : 1]) ?? k).replace(/\{(\d)\}/g, (_, i) => a[i]);
@@ -370,7 +370,7 @@ async function pdfText(buf) {
   return {out, tree: tree(ref(src(ref(cat, 'Outlines')), 'First'))};
 }
 function report({out, tree}) {
-  const BAD = 'This report could not be read completely. Use the XML or check in Soundvision.', H = {}, S = []; let s = null, tab = null;
+  const BAD = 'This report could not be read completely. Check in Soundvision.', H = {}, S = []; let s = null, tab = null;
   const n1 = v => { const m = /^\s*(-?[\d.]+)/.exec(v || ''); return m && isFinite(m[1]) ? +m[1] : null; };
   /* No cabeçalho, "Distance unit:" e "m" vêm em blocos separados. */
   const lines = []; for (const o of out) { const l = lines[lines.length - 1]; if (!o.cell && l && !l.cell && /:$/.test(l.t) && !/:/.test(o.t)) l.t += ' ' + o.t; else lines.push({...o}); }
@@ -431,7 +431,7 @@ function report({out, tree}) {
 
 function parse(text) {
   const doc = new DOMParser().parseFromString(text, 'application/xml');
-  if (doc.getElementsByTagName('parsererror').length) throw Error('This file is not an XML. Save the project report from Soundvision as PDF. A Soundvision XML export also works.');
+  if (doc.getElementsByTagName('parsererror').length) throw Error('This file could not be read. Import the project report saved by Soundvision as PDF.');
   const kid = (el, t) => [...el.children].find(c => c.tagName === t) || null;
   const at = (el, p) => p.split('/').reduce((e, t) => e && kid(e, t), el);
   const tx = (el, p) => at(el, p)?.textContent.trim() || '';
@@ -444,7 +444,7 @@ function parse(text) {
     return ends(m, num(s, 'deployment/azimuth'), els(s).findIndex(e => e.tagName === 'rigging' && /RIGBAR/.test(tx(e, 'type/model'))) > 0);
   };
   const root = doc.documentElement;
-  if (root.tagName !== 'project' || !kid(root, 'sources')) throw Error('This XML is not a project exported from Soundvision.');
+  if (root.tagName !== 'project' || !kid(root, 'sources')) throw Error('This file is not a project from Soundvision.');
   const seen = {}, els = s => [...(kid(s, 'elements')?.children || [])].filter(e => e.tagName === 'enclosure' || e.tagName === 'rigging');
   const src = [...kid(root, 'sources').children].filter(s => s.tagName === 'source');
   const sources = src.map(s => {
@@ -471,7 +471,7 @@ function parse(text) {
     return {id, name: tx(s, 'name') || 'No name', group: s.getAttribute('groupName') || '', conf, lay, items, kg: num(s, 'mechanics/totalWeight'), w: vec(s, 'mechanics/dimensions')?.[0] ?? null,
       top: up || /stacked/.test(conf) ? null : vec(s, 'deployment/position')?.[1] ?? null, base: num(s, 'deployment/bottomElevation'), site: num(s, 'deployment/topSite'), rsite: /flown/.test(conf) && els(s)[0]?.tagName === 'rigging' && num(els(s)[0], 'pose/site') !== null ? -num(els(s)[0], 'pose/site') || 0 : null, bsite: num(s, 'deployment/bottomSite'), az: num(s, 'deployment/azimuth'), ...xy(vec(s, 'deployment/position')), ...hoist(s)};
   }).filter(s => s.items.some(i => i.k === 'cab'));
-  if (!sources.length) throw Error('No enclosure found in this XML.');
+  if (!sources.length) throw Error('No enclosure found in this file.');
   /* Amostra dos campos da maior source voada, para conferir o formato do arquivo */
   const big = src.filter(s => /flown/.test(tx(s, 'deployment/configuration'))).sort((a, b) => els(b).length - els(a).length)[0] || src[0], out = [];
   const walk = (el, p, on) => { for (const a of el.attributes) out.push(p + '@' + a.name + ' = ' + a.value.slice(0, 60));
@@ -538,7 +538,7 @@ function list() {
     $('#main').innerHTML = '<p id="err" role="alert">' + T('This link is incomplete or was changed. Ask the system engineer to send it again.') + '</p><button class="btn" data-open>' + T('Import from SV report') + '</button><button class="btn" data-go="help">' + T('Help') + '</button>' + legal();
     return;
   }
-  head(P.example ? T('Example') : P.name, P.example ? T('Example with fictional values. Do not use on site.') : (P === PUB ? T(WEB ? 'Crew link created on {0}' : 'Published to the crew on {0}', when(PUB.stamp)) : T('Open on this device only')) + (P.exported ? '. ' + T(P.from === 'pdf' ? 'PDF report saved on {0}' : 'XML exported on {0}', P.exported) : ''), false);
+  head(P.example ? T('Example') : P.name, P.example ? T('Example with fictional values. Do not use on site.') : (P === PUB ? T(WEB ? 'Crew link created on {0}' : 'Published to the crew on {0}', when(PUB.stamp)) : T('Open on this device only')) + (P.exported ? '. ' + T(P.from === 'pdf' ? 'PDF report saved on {0}' : 'Exported on {0}', P.exported) : ''), false);
   /* Grupos do Soundvision, na ordem do arquivo. "ALL/Mains" vira o título Mains com ALL ao lado. */
   const g = new Map(); P.sources.forEach((s, i) => { const k = groupOf(s); g.set(k, [...(g.get(k) || []), [s, i]]); });
   const groups = [...g].sort((a, b) => !a[0] - !b[0]);
@@ -547,7 +547,7 @@ function list() {
   const noAng = !P.example && P.sources.some(s => joints(s).some(j => j.a.joint == null && !fixed(j)));
   $('#main').innerHTML = (err ? '<p id="err" role="alert">' + esc(T(err)) + '</p>' : '') + (WEB && !P.example && P !== PUB ? design() : '') +
     (noAng ? '<p id="err">' + T('Some angles are missing in this file. Check in Soundvision.') + '</p>' : '') +
-    (P.units && P.units !== 'm kg' ? '<p id="err">' + T('This XML uses {0}. This app has only been checked with m and kg.', esc(P.units)) + '</p>' : '') +
+    (P.units && P.units !== 'm kg' ? '<p id="err">' + T('This file uses {0}. This app has only been checked with m and kg.', esc(P.units)) + '</p>' : '') +
     unitBar() +
     (groups.length > 1 ? '<button id="all" data-all>' + T(groups.some(([k]) => opened[P.name + '|' + k]) ? 'Collapse all' : 'Expand all') + '</button>' : '') +
     groups.map(([k, v]) => { const [gd, gn] = sum(v); return '<details class="g' + (gn && gd === gn ? ' ok' : '') + '" data-g="' + esc(k) + '"' + (groups.length === 1 || opened[P.name + '|' + k] ? ' open' : '') + '><summary><b>' + title(k) + '</b><span>' + (gn ? gd + '/' + gn : '') + '</span>' + ARROW + '</summary>' + (ground(k).length > 1 ? '<button class="arr" data-go="spacing-' + (v[0][1] + 1) + '"><span><b>' + T('Spacing') + '</b></span></button>' : '') + v.map(([s, i]) => { const [d, n] = tally(s);
@@ -648,7 +648,7 @@ function spacing(k) {
 /* Ajuda: [título, itens]. Onde a versão hospedada (web) e a do Claude (art) diferem, há duas listas. O primeiro bloco é numerado. */
 const HELP = {
   en: [
-    ["System engineer: send the project", {"web": ["Save the project report from Soundvision as PDF. A Soundvision XML export also works.", "Open FlySheet and tap Import from SV report. The file is read on this device and is not uploaded.", "Check the arrays against Soundvision.", "Type your name in Design by and tap Create crew link.", "Share or copy the link and send it to the crew.", "If the project changes, create and send a new link. The old link keeps showing the old project."], "art": ["Save the project report from Soundvision as PDF. A Soundvision XML export also works.", "Open this page with the account that can edit it and tap Import another SV report.", "Check the arrays against Soundvision.", "Tap Publish to the crew, type your name in Design by and tap Publish.", "Send the page link to the crew. The link stays the same, and each publication replaces the project."]}],
+    ["System engineer: send the project", {"web": ["Save the project report from Soundvision as PDF.", "Open FlySheet and tap Import from SV report. The file is read on this device and is not uploaded.", "Check the arrays against Soundvision.", "Type your name in Design by and tap Create crew link.", "Share or copy the link and send it to the crew.", "If the project changes, create and send a new link. The old link keeps showing the old project."], "art": ["Save the project report from Soundvision as PDF.", "Open this page with the account that can edit it and tap Import another SV report.", "Check the arrays against Soundvision.", "Tap Publish to the crew, type your name in Design by and tap Publish.", "Send the page link to the crew. The link stays the same, and each publication replaces the project."]}],
     ["Crew: start here", ["Open the link and check the project name and the date at the top.", "Tap a group, then an array. The groups are the ones from Soundvision.", "Use the Angles and Rigging tabs at the top."]],
     ["Angles", ["On flown arrays, enclosure 1 is at the top. On stacked arrays, enclosure 1 is at the bottom.", "The large number is the angle between the two enclosures.", "Tap the row when the angle is set. The gold row is the next one. Grey rows with a tick are done.", "Enclosure 1 to bumper appears only when the file has an angle other than zero there.", "L2, L2D and A15 have no angle to set. Tick each enclosure when it is in place.", "HF Left, HF Right, Vent Left and Vent Right are seen from the front of the enclosure.", "Panflex values are always seen from behind the enclosure.", "L2 and L2D have four Panflex values per enclosure, from top to bottom as listed in Soundvision.", "Ticks stay on this phone. The rest of the crew does not see them.", "If a new version of the project changes an angle or a model, that row loses its tick and shows Changed, check. If the project name changes, the ticks start from zero."]],
     ["Rigging", ["Pick points: position (X, Y, Z) and load of each point.", "Top trim: height of the top of enclosure 1.", "Bottom trim: tape at the front bottom edge of the last enclosure. It is the lowest corner when that enclosure points down.", "Site angle: negative points down, positive points up.", "Aiming: the azimuth in the Soundvision file.", "X, Y and heights are from the project origin.", "m, kg / ft, lb: changes the units on the screen. The system engineer's choice goes in the link, and each phone can change it. Feet are shown as feet and inches: 43' 3\".", "Subs: the Angles tab shows how the cluster is built (on end or vertical stack) and which enclosure faces the rear.", "Spacing, inside a group with stacked subs: center to center distance and the gap between neighbouring stacks.", "Hole: the front and rear pickup numbers in Soundvision. Shown for K2-BUMP with K2-BAR, K3-BUMP with K3-BAR, L1-BAR, L2-BAR, M-BUMP with MBAR and A15-BUMP. KS28-BUMP shows EXT or INT. For other bumpers with a choice of holes, check in Soundvision."]],
@@ -657,7 +657,7 @@ const HELP = {
     ["Before you fly", ["FlySheet only shows what is in the file. It does not calculate loads or safety.", "If a value looks wrong, stop and check in Soundvision."]]
   ],
   pt: [
-    ["SE: enviar o projeto", {"web": ["Salve o relatório do projeto no Soundvision em PDF. O XML exportado do Soundvision também funciona.", "Abra o FlySheet e toque em Importar do relatório do SV. O arquivo é lido neste aparelho e não é enviado para nenhum lugar.", "Confira os arrays com o Soundvision.", "Digite seu nome em Design by e toque em Criar link para a equipe.", "Compartilhe ou copie o link e mande para a equipe.", "Se o projeto mudar, crie e mande um link novo. O link antigo continua mostrando o projeto antigo."], "art": ["Salve o relatório do projeto no Soundvision em PDF. O XML exportado do Soundvision também funciona.", "Abra esta página com a conta que pode editar e toque em Importar outro relatório do SV.", "Confira os arrays com o Soundvision.", "Toque em Publicar para a equipe, digite seu nome em Design by e toque em Publicar.", "Mande o link da página para a equipe. O link é sempre o mesmo, e cada publicação substitui o projeto."]}],
+    ["SE: enviar o projeto", {"web": ["Salve o relatório do projeto no Soundvision em PDF.", "Abra o FlySheet e toque em Importar do relatório do SV. O arquivo é lido neste aparelho e não é enviado para nenhum lugar.", "Confira os arrays com o Soundvision.", "Digite seu nome em Design by e toque em Criar link para a equipe.", "Compartilhe ou copie o link e mande para a equipe.", "Se o projeto mudar, crie e mande um link novo. O link antigo continua mostrando o projeto antigo."], "art": ["Salve o relatório do projeto no Soundvision em PDF.", "Abra esta página com a conta que pode editar e toque em Importar outro relatório do SV.", "Confira os arrays com o Soundvision.", "Toque em Publicar para a equipe, digite seu nome em Design by e toque em Publicar.", "Mande o link da página para a equipe. O link é sempre o mesmo, e cada publicação substitui o projeto."]}],
     ["Equipe: comece aqui", ["Abra o link e confira o nome do projeto e a data no topo.", "Toque em um grupo e depois em um array. Os grupos são os do Soundvision.", "Use as abas Ângulos e Rigging no topo."]],
     ["Ângulos", ["Nos arrays voados, a caixa 1 é a de cima. Nos empilhados, a caixa 1 é a de baixo.", "O número grande é o ângulo entre as duas caixas.", "Toque na linha quando o ângulo estiver colocado. A linha dourada é a próxima. As linhas cinza com marcação estão prontas.", "Caixa 1 com o bumper só aparece quando o arquivo traz ali um ângulo diferente de zero.", "L2, L2D e A15 não têm ângulo para ajustar. Marque cada caixa quando estiver colocada.", "HF Left, HF Right, Vent Left e Vent Right são olhando de frente para a caixa.", "Os valores do Panflex são sempre olhando por trás da caixa.", "L2 e L2D têm quatro valores de Panflex por caixa, de cima para baixo como na lista do Soundvision.", "As marcações ficam neste celular. O resto da equipe não vê.", "Se uma nova versão do projeto mudar um ângulo ou um modelo, a linha perde a marcação e mostra Mudou, confira. Se o nome do projeto mudar, as marcações começam do zero."]],
     ["Rigging", ["Pick points: posição (X, Y, Z) e carga de cada ponto.", "Top trim: altura do topo da caixa 1.", "Bottom trim: trena na borda inferior da frente da última caixa. É a quina mais baixa quando essa caixa aponta para baixo.", "Site angle: negativo aponta para baixo, positivo aponta para cima.", "Aiming: o azimute do arquivo do Soundvision.", "X, Y e alturas são a partir da origem do projeto.", "m, kg / ft, lb: troca as unidades na tela. A escolha do SE vai no link, e cada telefone pode trocar. Feet aparecem em pés e polegadas: 43' 3\".", "Subs: a aba Ângulos mostra como o cluster é montado (on end ou empilhado na vertical) e qual caixa fica virada para trás.", "Espaçamento, dentro de um grupo com subs empilhados: distância de centro a centro e o vão entre pilhas vizinhas.", "Furo: os números de Front e Rear dos pickups no Soundvision. Aparece no K2-BUMP com K2-BAR, no K3-BUMP com K3-BAR, no L1-BAR, no L2-BAR, no M-BUMP com MBAR e no A15-BUMP. O KS28-BUMP mostra EXT ou INT. Em outros bumpers com escolha de furo, confira no Soundvision."]],
@@ -666,7 +666,7 @@ const HELP = {
     ["Antes de voar", ["O FlySheet só mostra o que está no arquivo. Ele não calcula carga nem segurança.", "Se um valor parecer errado, pare e confira no Soundvision."]]
   ],
   es: [
-    ["SE: enviar el proyecto", {"web": ["Guardar el informe del proyecto de Soundvision en PDF. El XML exportado de Soundvision también funciona.", "Abrir FlySheet y tocar Importar del informe de SV. El archivo se lee en este dispositivo y no se sube a ningún sitio.", "Comprobar los arrays con Soundvision.", "Escribir el nombre en Design by y tocar Crear enlace para el equipo.", "Compartir o copiar el enlace y enviarlo al equipo.", "Si el proyecto cambia, crear y enviar un enlace nuevo. El enlace antiguo sigue mostrando el proyecto antiguo."], "art": ["Guardar el informe del proyecto de Soundvision en PDF. El XML exportado de Soundvision también funciona.", "Abrir esta página con la cuenta que puede editarla y tocar Importar otro informe de SV.", "Comprobar los arrays con Soundvision.", "Tocar Publicar para el equipo, escribir el nombre en Design by y tocar Publicar.", "Enviar el enlace de la página al equipo. El enlace es siempre el mismo y cada publicación sustituye el proyecto."]}],
+    ["SE: enviar el proyecto", {"web": ["Guardar el informe del proyecto de Soundvision en PDF.", "Abrir FlySheet y tocar Importar del informe de SV. El archivo se lee en este dispositivo y no se sube a ningún sitio.", "Comprobar los arrays con Soundvision.", "Escribir el nombre en Design by y tocar Crear enlace para el equipo.", "Compartir o copiar el enlace y enviarlo al equipo.", "Si el proyecto cambia, crear y enviar un enlace nuevo. El enlace antiguo sigue mostrando el proyecto antiguo."], "art": ["Guardar el informe del proyecto de Soundvision en PDF.", "Abrir esta página con la cuenta que puede editarla y tocar Importar otro informe de SV.", "Comprobar los arrays con Soundvision.", "Tocar Publicar para el equipo, escribir el nombre en Design by y tocar Publicar.", "Enviar el enlace de la página al equipo. El enlace es siempre el mismo y cada publicación sustituye el proyecto."]}],
     ["Equipo: empezar aquí", ["Abrir el enlace y comprobar el nombre del proyecto y la fecha arriba.", "Tocar un grupo y después un array. Los grupos son los de Soundvision.", "Usar las pestañas Ángulos y Rigging de arriba."]],
     ["Ángulos", ["En los arrays volados, la caja 1 es la de arriba. En los apilados, la caja 1 es la de abajo.", "El número grande es el ángulo entre las dos cajas.", "Tocar la fila cuando el ángulo esté puesto. La fila dorada es la siguiente. Las filas grises con marca están listas.", "Caja 1 con el bumper solo aparece cuando el archivo trae ahí un ángulo distinto de cero.", "L2, L2D y A15 no tienen ángulo que ajustar. Marcar cada caja cuando esté colocada.", "HF Left, HF Right, Vent Left y Vent Right son mirando la caja de frente.", "Los valores del Panflex son siempre mirando la caja desde atrás.", "L2 y L2D tienen cuatro valores de Panflex por caja, de arriba abajo como en la lista de Soundvision.", "Las marcas se quedan en este teléfono. El resto del equipo no las ve.", "Si una nueva versión del proyecto cambia un ángulo o un modelo, la fila pierde la marca y muestra Cambió, comprobar. Si cambia el nombre del proyecto, las marcas empiezan de cero."]],
     ["Rigging", ["Pick points: posición (X, Y, Z) y carga de cada punto.", "Top trim: altura de la parte superior de la caja 1.", "Bottom trim: cinta métrica en el borde inferior frontal de la última caja. Es la esquina más baja cuando esa caja apunta hacia abajo.", "Site angle: negativo apunta hacia abajo, positivo apunta hacia arriba.", "Aiming: el azimut del archivo de Soundvision.", "X, Y y alturas desde el origen del proyecto.", "m, kg / ft, lb: cambia las unidades en la pantalla. La elección del SE va en el enlace, y cada teléfono puede cambiarla. Los pies aparecen en pies y pulgadas: 43' 3\".", "Subs: la pestaña Ángulos muestra cómo se monta el cluster (on end o apilado en vertical) y qué caja va orientada hacia atrás.", "Separación, dentro de un grupo con subs apilados: distancia de centro a centro y el hueco entre pilas vecinas.", "Agujero: los números de Front y Rear de los pickups en Soundvision. Aparece en el K2-BUMP con K2-BAR, en el K3-BUMP con K3-BAR, en el L1-BAR, en el L2-BAR, en el M-BUMP con MBAR y en el A15-BUMP. El KS28-BUMP muestra EXT o INT. En otros bumpers con elección de agujero, comprobar en Soundvision."]],

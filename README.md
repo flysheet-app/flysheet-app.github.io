@@ -1,6 +1,6 @@
 # FlySheet
 
-Array angles and rigging data from a Soundvision PDF report or XML export, for the crew. Read only, in English, Portuguese and Spanish.
+Array angles and rigging data from a Soundvision report, for the crew. Read only, in English, Portuguese and Spanish.
 
 The system engineer opens the report, creates a crew link and sends it. The project travels inside the link and is not stored on a server.
 

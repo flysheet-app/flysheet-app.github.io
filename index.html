@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-9L4GCmqAqSK/+SWRZAV51qr+zHm3dzh8gh89hJHGqIM=' 'sha256-vn14s3W4RFKjBEqgrq8sRQwZcucXmVOQgIVaNwx3pcg='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-9L4GCmqAqSK/+SWRZAV51qr+zHm3dzh8gh89hJHGqIM=' 'sha256-y1DgfEKLxRZ1aal8HWaIdv5SZlTL9WOoCdmq/0su00Y='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FlySheet</title>
 <meta name="flysheet" content="web">
 <meta name="description" content="Array angles and rigging data from a Soundvision report, for the crew. Not an official L-Acoustics app.">
@@ -24,7 +24,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.4 "Barlow Se
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
 header,main{max-width:640px;margin:auto;padding:14px 16px}
-#top{background:#fff;color:var(--carbon);border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:2}
+#top{background:#fff;color:var(--carbon);border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:4}
 #top.home{position:static}
 #top.home header{position:relative}
 #brand{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:34px;font-weight:700;line-height:1}#brand img{flex:none}
@@ -153,7 +153,7 @@ self.FlyLink = (() => {
 <script>
 {
 /* Versão do app: aparece no rodapé. Subir a cada publicação. */
-const VERSION = '1.2.0';
+const VERSION = '1.2.1';
 /* O que mudou, mostrado uma vez em cada aparelho depois da atualização. Trocar a lista a cada VERSION. NEWSE só para o SE. */
 const NEWS = ['Angles tab: the line on the left joins the enclosures linked in parallel, with the circuit number and the amplifier ID when the project has them.', 'K1-SB, KS28 and SB28 show the NL2 output of the DOSUB-LA8 breakout.', 'An arrow points to the enclosure each angle is measured from, and a thick line marks where a chariot ends.', 'Panflex drawing on each enclosure.'],
   NEWSE = 'System engineer: with the PDF report, set the links and amplifier IDs before you create the crew link.';
@@ -403,7 +403,10 @@ const keep = v => { if (!WEB) return save(LOCAL, v); try { sessionStorage.setIte
 const kept = () => { if (!WEB) return load(LOCAL, null); try { return JSON.parse(sessionStorage.getItem(LOCAL)); } catch (e) { return null; } };
 const drop = () => { try { (WEB ? sessionStorage : localStorage).removeItem(LOCAL); } catch (e) {} };
 const stamp = PUB ? PUB.stamp : '';
-const tokenOf = () => WEB && location.hash.startsWith('#p=') ? location.hash.slice(3).split('&')[0] || '-' : '';
+/* O nome antes de p= é só para quem lê o link: #Nome-do-Projeto&p=... O app não usa; link sem nome continua abrindo. */
+const LINK = /^#([\w-]+&)?p=([^&]*)/;
+const tokenOf = () => { const m = WEB && LINK.exec(location.hash); return m ? m[2] || '-' : ''; };
+const slug = n => { const t = String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').slice(0, 40).replace(/^-+|-+$/g, ''); return t ? t + '&' : ''; };
 /* Abre o projeto que está no endereço. Link cortado ou alterado não abre: nunca mostrar ângulo de link com defeito. */
 function openLink() {
   token = tokenOf(); broken = false; PUB = null;
@@ -675,7 +678,7 @@ function makeLink(sure) {
   if (!P.se) { $('#seErr').hidden = false; $('#seIn').focus(); return; }
   const l = sure ? [] : P.sources.map((s, i) => [s, i, canEdit(s) ? lacks(s) : []]).filter(x => x[2].length);
   if (l.length) return warnLink(l);
-  link = location.href.split('#')[0] + '#p=' + FlyLink.encode({...P, stamp: new Date().toISOString()}); render();
+  link = location.href.split('#')[0] + '#' + slug(P.name) + 'p=' + FlyLink.encode({...P, stamp: new Date().toISOString()}); render();
 }
 
 function list() {
@@ -991,9 +994,9 @@ function help() {
     return '<h2>' + esc(t) + '</h2><' + tag + ' class="help">' + l.map(y => '<li>' + esc(y) + '</li>').join('') + '</' + tag + '>'; }).join('') + legal();
 }
 
-/* Na versão hospedada o endereço é #p=<projeto>&v=<tela>; na do Claude, só #<tela>. */
+/* Na versão hospedada o endereço é #<nome>&p=<projeto>&v=<tela>; na do Claude, só #<tela>. */
 const view = () => tokenOf() ? '#' + (location.hash.split('&v=')[1] || 'lista') : location.hash;
-const href = v => (token ? '#p=' + token + '&v=' : '#') + v;
+const href = v => (token ? '#' + (LINK.exec(location.hash)?.[1] || '') + 'p=' + token + '&v=' : '#') + v;
 const cur = () => { const m = /^#(?:array|rigging)-(\d+)$/.exec(broken ? '' : view()); return m ? P.sources[m[1] - 1] : null; };
 function render() {
   const s = cur();
@@ -1045,7 +1048,9 @@ if (WEB && 'serviceWorker' in navigator && location.protocol === 'https:' || WEB
 const SEEN = 'flysheet.version.v1';
 {
   const old = load(SEEN, '');
-  if (old !== VERSION && save(SEEN, VERSION) && (old || USED)) {
+  /* Só correção (muda o último número): sem pop-up, a lista já foi vista */
+  const fixOnly = String(old).replace(/\.\d+$/, '') === VERSION.replace(/\.\d+$/, '');
+  if (old !== VERSION && save(SEEN, VERSION) && !fixOnly && (old || USED)) {
     const d = document.createElement('dialog'); d.className = 'pop'; d.setAttribute('aria-labelledby', 'popT');
     d.innerHTML = '<h2 id="popT">' + T('FlySheet updated to {0}', VERSION) + '</h2><ul>' + [...NEWS, ...(PUB ? [] : [NEWSE])].map(x => '<li>' + T(x) + '</li>').join('') + '</ul><button class="btn pri" autofocus>OK</button>';
     document.body.append(d); d.querySelector('button').addEventListener('click', () => d.close()); d.addEventListener('close', () => d.remove()); d.showModal();

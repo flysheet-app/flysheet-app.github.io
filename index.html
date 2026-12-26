@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-heiOpU086qIwZfMFLq7g2G7L1J0jtDnrJ4QdN4Fuzso=' 'sha256-ODySClgeFrOpsrVd29R+O6MNrbNbzHqTVf+bcgbWbcE='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-9L4GCmqAqSK/+SWRZAV51qr+zHm3dzh8gh89hJHGqIM=' 'sha256-vn14s3W4RFKjBEqgrq8sRQwZcucXmVOQgIVaNwx3pcg='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FlySheet</title>
 <meta name="flysheet" content="web">
 <meta name="description" content="Array angles and rigging data from a Soundvision report, for the crew. Not an official L-Acoustics app.">
@@ -72,19 +72,39 @@ p{margin:8px 0}.m{color:var(--mut)}
 .cab span{min-width:26px;font-variant-numeric:tabular-nums}
 .cab i{margin-left:auto;font-style:normal;font-weight:500}
 /* Asterisco do Panflex: liga cada valor à nota do alto */
-.pan{font-weight:700!important}.cols{display:flex;justify-content:safe center;gap:4px;overflow-x:auto}.cols .cl{padding-inline:0}
+.pan,.nl{font-weight:700!important}.cols{display:flex;justify-content:safe center;gap:4px;overflow-x:auto}.cols .cl{padding-inline:0}
 .place{font-size:21px}.many b{display:block;text-align:right;margin-right:14px}sup{color:#c00000;font-size:26px;font-weight:700;line-height:0;vertical-align:-.28em;margin-left:2px}
 .pf{border-left:4px solid var(--gold);padding:2px 0 2px 10px;font-weight:700}
 .cl{padding:10px 14px;display:grid;justify-items:center;gap:4px}.cl.row{display:flex;justify-content:safe center;overflow-x:auto}
 .cl>div{flex:none;border:2px solid var(--mut);border-radius:4px;display:flex;align-items:center;justify-content:center;gap:10px;width:146px;height:60px;line-height:1.1}
 .cl.row>div{flex-direction:column;gap:4px;width:60px;height:146px}.cl.row.flat>div{width:146px;height:60px}
-.cl b{font-size:24px}.cl span{font-size:16px}.cl .r{background:var(--gold);border-color:var(--gold);font-weight:700}
+.cl b{font-size:24px}.cl span{font-size:16px;white-space:nowrap}.cl:not(.row)>div:has(.ball){width:182px}.cl .r{background:var(--gold);border-color:var(--gold);font-weight:700}
 .sp{padding:10px 14px}.sp div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.sp strong{flex:none;font-size:22px;font-variant-numeric:tabular-nums}.sp div:first-child strong{font-size:34px;line-height:1.1}
 .rig{background:none;border:2px solid var(--gold)}
-.j{border-block:1px solid var(--silver)!important;display:flex;align-items:center;gap:14px;width:100%;min-height:62px;border:0;border-inline:4px solid var(--box);background:var(--bg);padding:4px 14px;text-align:left}
-.j strong{font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
-.j small{font-size:16px;line-height:1.2}
-.j em{margin-left:auto;flex:none;width:40px;height:40px;border:3px solid currentColor;border-radius:6px;display:grid;place-items:center}
+/* Links definidos pelo SE (relatório em PDF) */
+.pop{width:min(480px,calc(100% - 32px));max-height:calc(100% - 32px);overflow:auto;border:0;border-top:6px solid var(--gold);border-radius:8px;padding:18px 18px 8px;background:#fff;color:var(--carbon)}.pop::backdrop{background:rgba(50,50,50,.6)}.pop h2{margin:0 0 8px;font-size:24px;line-height:1.15}.pop ul{margin:0;padding-left:20px}.pop li{margin:8px 0}
+.miss{max-height:38vh;overflow:auto;border-block:2px solid var(--silver)}.miss button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:4px 2px;border:0;border-bottom:1px solid var(--silver);background:none;text-align:left}.miss button:last-child{border-bottom:0}.miss b{flex:1;overflow-wrap:anywhere}.miss span{flex:none;max-width:55%;color:#c00000;font-size:16px;text-align:right}
+#upd{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;color:var(--carbon);border-top:4px solid var(--gold);box-shadow:0 -4px 16px rgba(0,0,0,.18)}#upd>div{max-width:608px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px}#upd p{flex:1 0 100%;margin:0;line-height:1.25}#upd p b{display:block;font-size:20px}#upd .btn{width:auto;flex:1 0 110px;margin:0}
+.ed{border:2px solid var(--gold);border-radius:6px;margin:12px 0;padding:0 12px}.ed summary{min-height:60px;margin:0 -12px;padding:4px 16px;background:var(--gold);color:var(--carbon);font-size:21px;line-height:1.15;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700;cursor:pointer;list-style:none}
+.ed summary::-webkit-details-marker{display:none}.ed summary::after{content:"+";font-size:34px;line-height:1}.ed[open] summary::after{content:"\2212"}.ed h3{margin:16px 0 6px;font-size:18px}
+.ed .row{display:flex;align-items:center;gap:8px;margin:8px 0}.ed .row>b{flex:1;min-width:0}.ed .row small{display:block;font-size:14px;font-weight:500;line-height:1.2}.ed .row button{width:48px;height:44px;border:2px solid var(--silver);border-radius:6px;background:none;font-weight:700}.ed .row button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--carbon)}
+.ed .strip{display:flex;flex-wrap:wrap;row-gap:8px}.ed .strip span{display:flex;align-items:center}.ed .strip b{min-width:34px;height:34px;box-sizing:border-box;display:grid;place-items:center;background:var(--box);border-radius:6px}
+.ed .strip button{width:34px;height:44px;padding:0;border:0;background:none;display:grid;place-items:center}.ed .strip button::before{content:"";width:4px;height:4px;border-radius:2px;background:var(--mut)}.ed .strip button[aria-pressed=true]::before{width:34px;height:6px;border-radius:0;background:var(--gold)}
+.ed .row{max-width:340px}.ed .lk1{max-width:340px;margin:8px 0;padding:4px 10px;box-sizing:border-box;background:var(--box);border-left:4px solid var(--gold);border-radius:0 6px 6px 0}.ed .lk1 .row{margin:4px 0}.ed .lk1 strong{min-width:38px;font-size:22px}.ed .cp{margin-top:20px;padding-top:14px;border-top:2px solid var(--silver);font-size:23px;font-weight:700}.ed .sub{margin-left:16px;font-size:16px}.ed input,.ed select{width:84px;height:44px;box-sizing:border-box;border:2px solid var(--silver);border-radius:6px;background:var(--bg);color:inherit;font-family:inherit;font-weight:700;font-size:20px;padding:0 10px}.ed input:invalid{border-color:#c00000}
+/* Uma linha por caixa: número, modelo e detalhes, ângulo e marcação (pedido de Eder) */
+.j,.bx{position:relative;display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:62px;border:0;border-bottom:1px solid var(--silver);background:var(--bg);color:inherit;padding:6px 10px;text-align:left;font-weight:700}
+.bx.lo{min-height:34px;background:var(--box);padding-block:3px}.bx.lo i{margin-left:auto;font-style:normal}
+.j>span:first-child,.bx>span:first-child{flex:none;min-width:24px;font-variant-numeric:tabular-nums}
+.t{min-width:0;line-height:1.2;font-size:20px}.t small{display:block;font-size:16px;line-height:1.25;font-weight:500;white-space:nowrap}.t small.wr{white-space:normal}.t b{display:block}.t .pv{margin:0;font-size:inherit}
+.j>strong{margin-left:auto;flex:none;display:flex;align-items:center;font-size:34px;line-height:1;font-variant-numeric:tabular-nums}.t .fl{display:flex;align-items:center;gap:4px}.fl *{flex:none}.fl svg{width:52px;height:20px;fill:var(--carbon)}.fl path{stroke:var(--carbon);stroke-width:1.2}.f55{fill:var(--gold)}.f45{fill:#ddd0b0}.fl+.fl{margin-top:1px}.f35{fill:var(--silver)}.dir{width:10px;height:19px;margin-right:6px;color:var(--gold)}.j.next .dir,.j.on .dir{color:inherit}.dir.down{transform:rotate(180deg)}.j .no{margin-left:auto;font-size:16px;line-height:1.2;text-align:right;font-weight:500}
+/* Fim de um chariot: linha grossa encostada na última caixa dele */
+.car{position:absolute;z-index:1;left:0;right:0;bottom:-3px;height:6px;background:var(--carbon)}.car.top{bottom:auto;top:-4px}.lks .car{left:-40px}
+/* Links na lateral: cada linha desenha a sua metade do jumper, do meio de uma caixa ao meio da seguinte. O número do circuito fica no meio do grupo. */
+.lks{padding-left:40px}.lks .bx.lo{min-height:48px}.lks .j,.lks .bx{gap:7px;padding-inline:8px}.lks .j>span:first-child,.lks .bx>span:first-child{min-width:22px}.lks .j>strong{font-size:32px}.lks .dir{margin-right:4px}@media(max-width:350px){.lks .j>strong{font-size:22px}.lks .j{gap:5px;padding-inline:5px}.lks .j em{width:34px;height:34px}.lks .fl svg{width:46px}}.lks .dn::before,.lks .up::after{content:"";position:absolute;box-sizing:border-box;left:-14px;width:14px;border:0 solid var(--gold);border-left-width:4px}
+.lks .dn::before{top:50%;bottom:-1px;border-top-width:4px;border-top-left-radius:14px}.lks .up::after{top:0;height:50%;border-bottom-width:4px;border-bottom-left-radius:14px}.lks .dn.b1::before,.lks .up.b0::after{border-radius:0}
+.ball{display:inline-flex;box-sizing:border-box;height:26px;min-width:26px;border:1px solid var(--carbon);border-radius:13px;overflow:hidden;vertical-align:middle;font-size:17px;font-weight:700;line-height:24px;font-style:normal;color:var(--carbon)}.ball i{flex:1;min-width:15px;font-style:normal;text-align:center}.r0{background:#000;color:#fff}.r1{background:#7b4a22;color:#fff}.r2{background:#d9261c;color:#fff}.r3{background:#f5821f}.r4{background:#ffd900}.r5{background:#2a8f3e;color:#fff}.r6{background:#1f5fbf;color:#fff}.r7{background:#7a3fa0;color:#fff}.r8{background:#a6a6a6}.r9{background:#fff}.lks u .ball{margin-bottom:3px}.pf.bad{border-color:#c00000;color:#c00000}.cir{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:19px}.cir b:empty{display:none}
+.lks u{position:absolute;z-index:2;left:-54px;width:38px;line-height:1;top:50%;transform:translateY(-50%);text-align:right;text-decoration:none;font-size:19px;font-weight:700;color:var(--carbon)}.lks u.low{top:100%}.lks u.low.off{transform:translateY(-100%);margin-top:-5px}.lks u small{display:block;font-size:14px;line-height:1;white-space:nowrap}
+.j em{flex:none;width:40px;height:40px;border:3px solid currentColor;border-radius:6px;display:grid;place-items:center}
 .j em svg{width:28px;height:28px;visibility:hidden}
 .j.next{background:var(--hi);color:var(--carbon)}
 .j.on{background:var(--done);color:var(--doneink)}.j.on em svg{visibility:visible}.j.on em{background:var(--gold)}
@@ -109,7 +129,7 @@ self.FlyLink = (() => {
   const pick = (o, keys) => Object.fromEntries(keys.map(k => [k, num(o[k])]));
   const clean = d => {
     const sources = list(d.sources, 500).map(s => ({id: str(s.id), name: str(s.name), group: str(s.group), conf: str(s.conf), lay: str(s.lay), ...(num(s.edge) === null ? {} : {edge: s.edge}), ...pick(s, NUMS),
-      items: list(s.items, 200).map(i => ({k: i.k === 'rig' ? 'rig' : 'cab', model: str(i.model), pan: str(i.pan), side: str(i.side), rear: i.rear === true, joint: num(i.joint), ...(num(i.col) > 0 && i.col <= 20 ? {col: Math.floor(i.col)} : {}), ...(i.k === 'rig' ? {} : {n: num(i.n)})})),
+      items: list(s.items, 200).map(i => ({k: i.k === 'rig' ? 'rig' : 'cab', model: str(i.model), pan: str(i.pan), side: str(i.side), rear: i.rear === true, joint: num(i.joint), ...(num(i.col) > 0 && i.col <= 20 ? {col: Math.floor(i.col)} : {}), ...(i.k === 'rig' ? {} : {n: num(i.n)}), ...(num(i.lk) > 0 ? {lk: Math.floor(i.lk)} : {}), ...(num(i.amp) > 0 ? {amp: Math.floor(i.amp)} : {}), ...(num(i.nl) > 0 ? {nl: Math.floor(i.nl)} : {}), ...(/^\d{1,2}-\d{1,2}$/.test(i.ch) ? {ch: i.ch} : {})})),
       points: list(s.points, 50).map(p => ({end: str(p.end), ...pick(p, ['x', 'y', 'z', 'kg', 'hole']), ...(p.tag ? {tag: str(p.tag)} : {})}))}));
     if (!sources.length) throw Error('link');
     return {ax: num(d.ax), from: d.from === 'pdf' ? 'pdf' : '', name: str(d.name), se: str(d.se), units: str(d.units), unit: d.unit === 'ft' ? 'ft' : '', exported: str(d.exported), stamp: str(d.stamp), sources};
@@ -133,7 +153,10 @@ self.FlyLink = (() => {
 <script>
 {
 /* Versão do app: aparece no rodapé. Subir a cada publicação. */
-const VERSION = '1.1.3';
+const VERSION = '1.2.0';
+/* O que mudou, mostrado uma vez em cada aparelho depois da atualização. Trocar a lista a cada VERSION. NEWSE só para o SE. */
+const NEWS = ['Angles tab: the line on the left joins the enclosures linked in parallel, with the circuit number and the amplifier ID when the project has them.', 'K1-SB, KS28 and SB28 show the NL2 output of the DOSUB-LA8 breakout.', 'An arrow points to the enclosure each angle is measured from, and a thick line marks where a chariot ends.', 'Panflex drawing on each enclosure.'],
+  NEWSE = 'System engineer: with the PDF report, set the links and amplifier IDs before you create the crew link.';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 /* Projetos salvos antes da versão 1.0 têm X e Y com o sinal trocado em relação ao Soundvision; ax: 1 marca os corrigidos aqui.
@@ -144,6 +167,8 @@ const axes = P => { if (P && P.ax == null) { const f = o => { for (const k of ['
   return P; };
 const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+/* Aparelho que já usou o FlySheet antes de existir a versão guardada (até a 1.1.3) */
+const USED = (() => { try { return !!navigator.serviceWorker?.controller || Object.keys(localStorage).some(k => k.startsWith('montagem.')); } catch (e) { return false; } })();
 /* Idiomas: a chave é o texto em inglês (padrão). Termos do Soundvision (Rigging, Pick points, Trim, Site, Aiming, Azimuth) ficam iguais nos três. */
 const LANGS = {en: 'English', pt: 'Português', es: 'Español'};
 const WORDS = {
@@ -206,6 +231,10 @@ const WORDS = {
   "Enclosure {0} to {1}": ["Caixa {0} com {1}", "Caja {0} con {1}"],
   "Enclosure {0} to bumper": ["Caixa {0} com o bumper", "Caja {0} con el bumper"],
   "Between {0} and {1}": ["Entre {0} e {1}", "Entre {0} y {1}"],
+  "In place": ["Colocada", "Colocada"],
+  "The angle on each line is between that enclosure and the one the arrow points to, above it.": ["O ângulo de cada linha é entre a caixa da linha e a de cima, para onde a seta aponta.", "El ángulo de cada línea es entre la caja de la línea y la de arriba, hacia donde apunta la flecha."],
+  "The angle on each line is between that enclosure and the one the arrow points to, below it.": ["O ângulo de cada linha é entre a caixa da linha e a de baixo, para onde a seta aponta.", "El ángulo de cada línea es entre la caja de la línea y la de abajo, hacia donde apunta la flecha."],
+  "The angle on each line is between that enclosure and the one the arrow points to, before it.": ["O ângulo de cada linha é entre a caixa da linha e a anterior, para onde a seta aponta.", "El ángulo de cada línea es entre la caja de la línea y la anterior, hacia donde apunta la flecha."],
   "No angle in the file": ["Sem ângulo no arquivo", "Sin ángulo en el archivo"],
   "Changed, check": ["Mudou, confira", "Cambió, comprobar"],
   "Horizontal array, in file order.": ["Array horizontal, na ordem do arquivo.", "Array horizontal, en el orden del archivo."],
@@ -219,6 +248,63 @@ const WORDS = {
   "Enclosure {0} in place": ["Caixa {0} colocada", "Caja {0} colocada"],
   "Vent Left and Vent Right are seen from the front of the enclosure.": ["Vent Left e Vent Right são olhando de frente para a caixa.", "Vent Left y Vent Right son mirando la caja de frente."],
   "HF Left and HF Right are seen from the front of the enclosure.": ["HF Left e HF Right são olhando de frente para a caixa.", "HF Left y HF Right son mirando la caja de frente."],
+  "Each numbered circle is one amplifier circuit, with the amplifier ID below. The line joins the enclosures linked in parallel.": ["Cada bola numerada é um circuito do amplificador, com o ID do amplificador embaixo. A linha une as caixas ligadas em paralelo.", "Cada círculo numerado es un circuito del amplificador, con el ID del amplificador debajo. La línea une las cajas conectadas en paralelo."],
+  "FlySheet updated to {0}": ["FlySheet atualizado para {0}", "FlySheet actualizado a {0}"],
+  "New version available": ["Nova versão disponível", "Nueva versión disponible"],
+  "The angles you ticked are kept.": ["Os ângulos marcados ficam guardados.", "Los ángulos marcados se conservan."],
+  "Update": ["Atualizar", "Actualizar"],
+  "Later": ["Depois", "Después"],
+  "Updating…": ["Atualizando…", "Actualizando…"],
+  "Could not update. Check the internet and try again.": ["Não foi possível atualizar. Confira a internet e tente de novo.", "No se pudo actualizar. Comprobar internet e intentar de nuevo."],
+  "Angles tab: the line on the left joins the enclosures linked in parallel, with the circuit number and the amplifier ID when the project has them.": ["Aba Ângulos: a linha à esquerda une as caixas ligadas em paralelo, com o número do circuito e o ID do amplificador quando o projeto tem.", "Pestaña Ángulos: la línea a la izquierda une las cajas conectadas en paralelo, con el número del circuito y el ID del amplificador cuando el proyecto los tiene."],
+  "K1-SB, KS28 and SB28 show the NL2 output of the DOSUB-LA8 breakout.": ["K1-SB, KS28 e SB28 mostram a saída NL2 do breakout DOSUB-LA8.", "K1-SB, KS28 y SB28 muestran la salida NL2 del breakout DOSUB-LA8."],
+  "An arrow points to the enclosure each angle is measured from, and a thick line marks where a chariot ends.": ["Uma seta aponta para a caixa com que cada ângulo é medido, e uma linha grossa marca onde acaba um chariot.", "Una flecha apunta a la caja con la que se mide cada ángulo, y una línea gruesa marca dónde termina un chariot."],
+  "Panflex drawing on each enclosure.": ["Desenho do Panflex em cada caixa.", "Dibujo del Panflex en cada caja."],
+  "System engineer: with the PDF report, set the links and amplifier IDs before you create the crew link.": ["SE: com o relatório em PDF, defina os links e os IDs dos amplificadores antes de criar o link da equipe.", "SE: con el informe en PDF, definir los enlaces y los ID de los amplificadores antes de crear el enlace del equipo."],
+  "Set links and amplifier IDs": ["Definir links e IDs dos amplificadores", "Definir enlaces e ID de los amplificadores"],
+  "The PDF report does not bring the amplifier patch. Set it here before you create the crew link. The crew only reads it.": ["O relatório em PDF não traz o patch dos amplificadores. Defina aqui antes de criar o link da equipe. A equipe só lê.", "El informe en PDF no trae el patch de los amplificadores. Defínalo aquí antes de crear el enlace del equipo. El equipo solo lo lee."],
+  "Enclosures per circuit": ["Caixas por circuito", "Cajas por circuito"],
+  "Adjust one by one": ["Ajustar uma a uma", "Ajustar una por una"],
+  "Tap between two enclosures to link or separate them.": ["Toque entre duas caixas para ligar ou separar.", "Tocar entre dos cajas para conectarlas o separarlas."],
+  "Link {0} and {1}": ["Ligar {0} e {1}", "Conectar {0} y {1}"],
+  "Amplifier ID, optional": ["ID do amplificador, opcional", "ID del amplificador, opcional"],
+  "Enclosure {0}": ["Caixa {0}", "Caja {0}"],
+  "Enclosures {0} to {1}": ["Caixas {0} a {1}", "Cajas {0} a {1}"],
+  "Copy links to {0}": ["Copiar links para {0}", "Copiar enlaces a {0}"],
+  "Copy to the other side": ["Copiar para o outro lado", "Copiar al otro lado"],
+  "First amplifier ID": ["Primeiro ID do amplificador", "Primer ID del amplificador"],
+  "The other IDs follow the same sequence as this array. Leave it empty to copy only the links.": ["Os outros IDs seguem a mesma sequência deste array. Deixe vazio para copiar só os links.", "Los otros ID siguen la misma secuencia de este array. Déjelo vacío para copiar solo los enlaces."],
+  "Not copied. Every amplifier ID must be from 1 to 254.": ["Não copiado. Todo ID de amplificador deve ser de 1 a 254.", "No copiado. Cada ID de amplificador debe ser de 1 a 254."],
+  "ID {0} to {1}": ["ID {0} a {1}", "ID {0} a {1}"],
+  "Set the missing amplifier IDs there.": ["Defina lá os IDs que faltam.", "Defina allí los ID que faltan."],
+  "Links copied to {0}.": ["Links copiados para {0}.", "Enlaces copiados a {0}."],
+  "Remove links": ["Remover links", "Quitar enlaces"],
+  "Use a number from 1 to 254.": ["Use um número de 1 a 254.", "Usar un número de 1 a 254."],
+  "Links and amplifier IDs were set by the system engineer. They are not in the PDF report.": ["Links e IDs dos amplificadores definidos pelo SE. Não vêm no relatório em PDF.", "Enlaces e ID de los amplificadores definidos por el SE. No vienen en el informe en PDF."],
+  "Each numbered circle is one amplifier circuit. The line joins the enclosures linked in parallel.": ["Cada bola numerada é um circuito do amplificador. A linha une as caixas ligadas em paralelo.", "Cada círculo numerado es un circuito del amplificador. La línea une las cajas conectadas en paralelo."],
+  "Links and amplifier IDs missing": ["Faltam links e IDs dos amplificadores", "Faltan enlaces e ID de los amplificadores"],
+  "The crew will not see what is missing. Tap an array to set it.": ["A equipe não vai ver o que falta. Toque num array para definir.", "El equipo no verá lo que falta. Tocar un array para definirlo."],
+  "NL2 {0} of the DOSUB-LA8 breakout of {1}, amplifier ID {2}.": ["NL2 {0} do breakout DOSUB-LA8 do {1}, amplificador ID {2}.", "NL2 {0} del breakout DOSUB-LA8 de {1}, amplificador ID {2}."],
+  "NL2 {0} feeds {1}, amplifier ID {2}.": ["NL2 {0} alimenta {1}, amplificador ID {2}.", "NL2 {0} alimenta {1}, amplificador ID {2}."],
+  "NL2 4 is already used by a sub on amplifier ID {0}. Choose another output for the sub to free it for {1}.": ["O NL2 4 já está em uso por um sub no amplificador ID {0}. Escolha outra saída no sub para liberar para {1}.", "La NL2 4 ya está en uso por un sub en el amplificador ID {0}. Elegir otra salida en el sub para liberarla para {1}."],
+  "Amplifier ID {0} has more than one front fill circuit ({1}), and only NL2 4 is free.": ["O amplificador ID {0} tem mais de um circuito de front fill ({1}), e só o NL2 4 está livre.", "El amplificador ID {0} tiene más de un circuito de front fill ({1}), y solo la NL2 4 está libre."],
+  "No free NL2 output on amplifier ID {0}: {1} uses all four.": ["Sem saída NL2 livre no amplificador ID {0}: {1} usa as quatro.", "Sin salida NL2 libre en el amplificador ID {0}: {1} usa las cuatro."],
+  "links and IDs": ["links e IDs", "enlaces e ID"],
+  "amplifier ID": ["ID do amplificador", "ID del amplificador"],
+  "NL2 output": ["saída NL2", "salida NL2"],
+  "Go back": ["Voltar", "Volver"],
+  "Create the link anyway": ["Criar o link mesmo assim", "Crear el enlace de todos modos"],
+  "Optional: open an array to set its links and amplifier IDs before you create the crew link.": ["Opcional: abra um array para definir os links e IDs dos amplificadores antes de criar o link da equipe.", "Opcional: abrir un array para definir los enlaces e ID de los amplificadores antes de crear el enlace del equipo."],
+  "DOSUB-LA8 breakout: one circle is one cable, NL2 is the output of each enclosure, and a straight line joins the enclosures on the same cable.": ["Breakout DOSUB-LA8: uma bola é um cabo, NL2 é a saída de cada caixa, e a linha reta une as caixas do mesmo cabo.", "Breakout DOSUB-LA8: un círculo es un cable, NL2 es la salida de cada caja, y la línea recta une las cajas del mismo cable."],
+  "DOSUB-LA8 breakout: one circle is one cable, and NL2 is the output of each enclosure.": ["Breakout DOSUB-LA8: uma bola é um cabo, e NL2 é a saída de cada caixa.", "Breakout DOSUB-LA8: un círculo es un cable y NL2 es la salida de cada caja."],
+  "Each numbered circle is one amplifier circuit.": ["Cada bola numerada é um circuito do amplificador.", "Cada círculo numerado es un circuito del amplificador."],
+  "Each numbered circle is one LA7.16 amplifier, one per enclosure.": ["Cada bola numerada é um amplificador LA7.16, um por caixa.", "Cada círculo numerado es un amplificador LA7.16, uno por caja."],
+  "On L1, each circle is one LA7.16 amplifier, one per enclosure.": ["No L1, cada bola é um amplificador LA7.16, um por caixa.", "En L1, cada círculo es un amplificador LA7.16, uno por caja."],
+  "2 per amplifier, no link": ["2 por amplificador, sem link", "2 por amplificador, sin enlace"],
+  "2 per circuit at most": ["No máximo 2 por circuito", "Máximo 2 por circuito"],
+  "Always 2 per circuit": ["Sempre 2 por circuito", "Siempre 2 por circuito"],
+  "DOSUB-LA8, enclosures per cable": ["DOSUB-LA8, caixas por cabo", "DOSUB-LA8, cajas por cable"],
+  "The thick line marks where a chariot ends.": ["A linha grossa marca onde acaba um chariot.", "La línea gruesa marca dónde termina un chariot."],
   "Panflex values are always seen from behind the enclosure.": ["Os valores do Panflex são sempre olhando por trás da caixa.", "Los valores del Panflex son siempre mirando la caja desde atrás."],
   "Version {0}": ["Versão {0}", "Versión {0}"],
   "Spacing": ["Espaçamento", "Separación"],
@@ -301,7 +387,10 @@ const fly = (name, group, bump, cabs, rg) => ({id: name, name, group, conf: 'ver
 const k2 = [1, 1, 1, 2, 2, 3, 3, 4, 5, 7, 10, null].map(a => ['K2', a]), kara = [1, 1, 2, 2, 3, 4, 5, null].map(a => ['KARA II', a]);
 const pts = (x, y, z, f, b) => [{end: 'front', x, y, z, kg: f}, {end: 'rear', x: x - 1, y, z, kg: b}];
 const rgM = {kg: 900, top: 10, base: 5.8, site: -1, bsite: -40, x: 0, y: 8, az: 90, gap: 1, points: pts(.2, 8, 10.3, 500, 400)}, rgO = {kg: 300, top: 8.5, base: 6.4, site: 0, bsite: -18, x: 0, y: 14, az: 90, gap: 1, points: pts(.2, 14, 8.7, 180, 120)};
-const EXAMPLE = {ax: 3, name: 'Example', example: true, sources: [fly('Main L', 'Mains', 'K2-BUMP', k2, rgM), fly('Main R', 'Mains', 'K2-BUMP', k2, rgM), fly('Out L', 'Outs', 'M-BUMP', kara, rgO), fly('Out R', 'Outs', 'M-BUMP', kara, rgO)]};
+/* Sub cardioide no chão: três KS28 em pé, a 3 virada para trás */
+const gsub = (name, y) => ({id: name, name, group: 'Ground subs', conf: 'horizontal_stacked', lay: 'end', kg: 237, w: 1.67, top: null, base: 0, site: 0, bsite: 0, az: 0, x: 2, y, gap: null, points: [],
+  items: [1, 2, 3].map(n => ({k: 'cab', model: 'KS28', n, joint: null, pan: '', side: '', rear: n === 3}))});
+const EXAMPLE = {ax: 3, name: 'Example', example: true, sources: [fly('Main L', 'Mains', 'K2-BUMP', k2, rgM), fly('Main R', 'Mains', 'K2-BUMP', k2, rgM), fly('Out L', 'Outs', 'M-BUMP', kara, rgO), fly('Out R', 'Outs', 'M-BUMP', kara, rgO), gsub('Sub L', -4), gsub('Sub R', 4)]};
 
 /* Projeto publicado para a equipe: vai dentro da própria página. Um XML aberto só neste aparelho
    vale até sair uma nova publicação; a publicação mais nova sempre ganha. */
@@ -443,6 +532,8 @@ function report({out, tree}) {
   return {ax: 3, from: 'pdf', units: 'm kg', ...(ft ? {unit: 'ft'} : {}), name: (H['File name'] || '').replace(/\.xmlp$/i, '') || 'Unnamed project', exported: H.Date || '', sources};
 }
 
+/* Breakout DOSUB-LA8 (Eder): um cabo CA-COM, quatro saídas NL2, uma caixa por saída. Só K1-SB, KS28 e SB28; o SB28 segue o mesmo padrão do KS28. */
+const brk = m => m === 'SB28' ? 'KS28' : m === 'K1-SB' || m === 'KS28' ? m : '';
 function parse(text) {
   const doc = new DOMParser().parseFromString(text, 'application/xml');
   if (doc.getElementsByTagName('parsererror').length) throw Error('This file could not be read. Import the project report saved by Soundvision as PDF.');
@@ -461,6 +552,34 @@ function parse(text) {
   if (root.tagName !== 'project' || !kid(root, 'sources')) throw Error('This file is not a project from Soundvision.');
   const seen = {}, els = s => [...(kid(s, 'elements')?.children || [])].filter(e => e.tagName === 'enclosure' || e.tagName === 'rigging');
   const src = [...kid(root, 'sources').children].filter(s => s.tagName === 'source');
+  /* Links: caixas do mesmo slot do amplificador estão em paralelo. indices conta as caixas a partir de 0, na ordem do arquivo.
+     Só vale para caixa de um módulo; L1 e L2 não têm link, e a bola é o amplificador da caixa. Caixa sozinha no slot também conta um circuito.
+     amp = ID do amplificador (fim do IP). 0 = sem ID no projeto, não aparece.
+     Com breakout, um L por cabo; nl = saída NL2 da caixa (firstOutput + posição do slot + 1). */
+  const slots = {};
+  for (const e of root.querySelectorAll('amplification slot > source')) (slots[tx(e, 'uid')] ||= []).push({x: tx(e, 'indices').split(/\s+/).map(Number).sort((a, b) => a - b), amp: num(e.closest('unit'), 'ip'), unit: e.closest('unit'), nch: tx(e.closest('unit'), 'model') === 'LA7.16' ? num(e.closest('channelSet'), 'channelsinpreset') : 0, out: num(e.closest('channelSet'), 'firstOutput') + [...e.closest('slots').children].indexOf(e.closest('slot'))});
+  /* Amplificadores com KS28 ou SB28: o front fill A10 ou A15 no mesmo LA12X ou LA8 sai do mesmo DOSUB-LA8 */
+  const dos = new Set(src.filter(s => { const c = els(s).filter(e => e.tagName === 'enclosure'); return c.length && c.every(e => brk(tx(e, 'type/model')) === 'KS28'); }).flatMap(s => slots[tx(s, 'uid')] || []).map(o => o.unit).filter(u => /^LA(12X|8)$/.test(tx(u, 'model'))));
+  const linked = (uid, raw, cabs) => {
+    const g = (slots[uid] || []).sort((a, b) => a.x[0] - b.x[0]), c = raw.filter(i => i.k === 'cab');
+    if (raw.some(i => LS(i.model))) {
+      /* indices conta os canais: 6 por L1, 8 por L2 e 1 por CS1. Só vale se a conta fecha e cada L1 ou L2 está inteiro num amplificador. */
+      const own = c.flatMap(i => Array(/^L1/.test(i.model) ? 6 : /^L2/.test(i.model) ? 8 : i.model === 'CS1' ? 1 : NaN).fill(i)); let k = 0;
+      const at = i => g.filter(o => o.x.some(v => own[v] === i));
+      if (g.flatMap(o => o.x).length !== own.length || c.some(i => LS(i.model) && new Set(at(i).map(o => o.unit)).size !== 1)) return;
+      for (const i of c) { const l = at(i), o = l[0]; if (i.lk || !o) continue; k++;
+        for (const j of LS(i.model) ? [i] : o.x.map(v => own[v])) { j.lk = k; if (o.amp > 0) j.amp = o.amp; }
+        if (i.model === 'CS1' && o.nch && o.x.length === 1) i.ch = (o.out + 1) + '-' + (o.out + o.nch); }
+      return;
+    }
+    if (cabs.some(e => (kid(e, 'modules')?.children.length || 0) !== 1) || g.some(({x}) => x.some(v => !c[v]))) return;
+    let k = 0, last = null;
+    for (const o of g) { const {x, amp} = o; if (!x.every((v, i) => v === x[0] + i)) continue;
+      const f = brk(c[x[0]].model), sb = f && x.every(v => brk(c[v].model) === f) && /^LA(12X|8)$/.test(tx(o.unit, 'model')) ? f : '';
+      if (!(sb && last && last.sb === sb && last.unit === o.unit && last.x[last.x.length - 1] === x[0] - 1)) k++;
+      for (const v of x) { c[v].lk = k; if (amp > 0) c[v].amp = amp; if (sb || dos.has(o.unit) && FF(c[v])) c[v].nl = o.out + 1; if (o.nch && x.length === 1 && c[v].model === 'CS1') c[v].ch = (o.out + 1) + '-' + (o.out + o.nch); }
+      last = {...o, sb}; }
+  };
   const sources = src.map(s => {
     const conf = tx(s, 'deployment/configuration');
     /* pose/angle é o ângulo entre o elemento e o anterior no arquivo. Conferido contra a diferença de site.
@@ -470,6 +589,7 @@ function parse(text) {
       /* CS1 traz 90/90 no XML, mas não tem Panflex no Soundvision. */
       pan: tx(e, 'type/model') === 'CS1' ? '' : [...(kid(e, 'modules')?.children || [])].map(m => tx(m, 'panflex')).filter(Boolean).join(' '), rear: /_cardioid$/.test(tx(e, 'type/configuration')), side: e.tagName === 'enclosure' ? sideOf(tx(e, 'type/configuration')) : '', at: vec(e, 'pose/position')?.[0], roll: vec(e, 'pose/orientation')?.[2]}));
     let n = 0; for (const i of raw) if (i.k === 'cab') i.n = ++n;
+    linked(tx(s, 'uid'), raw, els(s).filter(e => e.tagName === 'enclosure'));
     /* Subs lado a lado: o x da pose cresce da esquerda para a direita vistos da plateia. Girados 90 graus = on end (altura no XML = 1.34 m no KS28). */
     const row = /^horizontal/.test(conf) && raw.every(subby), lay = row ? raw.every(i => Math.abs(Math.abs(i.roll) - Math.PI / 2) < .05) ? 'end' : 'side' : '';
     if (row) raw.sort((a, b) => a.at - b.at);
@@ -534,15 +654,27 @@ const legal = () => '<p id="legal">' + T('FlySheet is not an official L-Acoustic
 const share = () => link ? '<p>' + T('The crew link for {0} is ready. If the project changes, create and send a new one.', '<b>' + esc(P.name) + '</b>') + '</p>' +
     '<label class="fld">' + T('Crew link') + '<input id="linkOut" readonly value="' + esc(link) + '"></label>' +
     (navigator.share ? '<button class="btn pri" data-share>' + T('Share link') + '</button>' : '') + '<button class="btn' + (navigator.share ? '' : ' pri') + '" data-copylink>' + T('Copy link') + '</button>' :
-  '<button class="btn pri" data-link>' + T('Create crew link') + '</button>';
+  (P.from === 'pdf' && P.sources.some(canEdit) ? '<p class="m">' + T('Optional: open an array to set its links and amplifier IDs before you create the crew link.') + '</p>' : '') + '<button class="btn pri" data-link>' + T('Create crew link') + '</button>';
 /* O nome fica no alto da página, sempre visível para o SE, e aparece no cabeçalho enquanto é digitado */
 const design = () => '<label class="fld">Design by<input id="seIn" maxlength="60" autocomplete="name" value="' + esc(P.se) + '"></label><p id="seErr" role="alert" hidden>' + T('Type your name in Design by to create the link.') + '</p>';
 function typeName(v) {
   P.se = v.trim(); save('montagem.se.v1', P.se); keep({stamp, P}); link = '';
   $('#se').hidden = !P.se; $('#se').textContent = 'Design by ' + P.se; $('#seErr').hidden = true; $('#share').innerHTML = share();
 }
-function makeLink() {
+/* O que falta definir em cada array do relatório em PDF: links, ID ou saída NL2 */
+const lacks = s => { const c = edCabs(s); return !c.some(i => i.lk) ? [T('links and IDs')] : [...(c.every(i => i.amp) ? [] : [T('amplifier ID')]), ...(c.every(i => !brk(i.model) || i.nl) ? [] : [T('NL2 output')])]; };
+/* Aviso antes de criar o link (pedido de Eder). Não impede: links e IDs são opcionais. */
+function warnLink(l) {
+  const d = document.createElement('dialog'); d.className = 'pop'; d.setAttribute('aria-labelledby', 'missT');
+  d.innerHTML = '<h2 id="missT">' + T('Links and amplifier IDs missing') + '</h2><p>' + T('The crew will not see what is missing. Tap an array to set it.') + '</p><div class="miss">' +
+    l.map(([s, i, m]) => '<button data-miss="' + (i + 1) + '"><b>' + esc(s.name) + '</b><span>' + m.join(', ') + '</span></button>').join('') + '</div><button class="btn pri" data-back autofocus>' + T('Go back') + '</button><button class="btn" data-any>' + T('Create the link anyway') + '</button>';
+  d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; d.close(); if (b.dataset.miss) { edOpen = true; go('array-' + b.dataset.miss); } else if ('any' in b.dataset) makeLink(true); });
+  d.addEventListener('close', () => d.remove()); document.body.append(d); d.showModal();
+}
+function makeLink(sure) {
   if (!P.se) { $('#seErr').hidden = false; $('#seIn').focus(); return; }
+  const l = sure ? [] : P.sources.map((s, i) => [s, i, canEdit(s) ? lacks(s) : []]).filter(x => x[2].length);
+  if (l.length) return warnLink(l);
   link = location.href.split('#')[0] + '#p=' + FlyLink.encode({...P, stamp: new Date().toISOString()}); render();
 }
 
@@ -577,28 +709,176 @@ function list() {
     legal();
 }
 
+/* Caixas por chariot, regra de Eder (não vem no arquivo): K1, K2, K3 e K1-SB 4, Kara 3. L1 e L2 vão uma por chariot e V-DOSC em caixa avulsa: sem linha.
+   Conta a partir da caixa 1 e recomeça quando muda o modelo. Devolve os números das caixas que fecham um chariot. */
+const CART = m => /^(K[123]|K1-SB)$/.test(m) ? 4 : /^KARA( II)?$/.test(m) ? 3 : 0;
+const carts = s => { const c = s.items.filter(i => i.k === 'cab' && i.n).sort((a, b) => a.n - b.n), end = new Set(); let r = 0;
+  c.forEach((i, x) => { const q = CART(i.model), nx = c[x + 1]; r = i.model === c[x - 1]?.model ? r + 1 : 1; if (nx && (q && r % q === 0 || nx.model !== i.model && (q || CART(nx.model)))) end.add(i.n); }); return end; };
+
+/* Links à mão: o relatório em PDF não traz o patch, então o SE define aqui, antes de criar o link da equipe. Nunca na tela da equipe nem no XML.
+   cut[i] = true quando a caixa i começa um circuito. */
+let edOpen = false, edNote = '', edVals = [];
+const edCabs = s => s.items.filter(i => i.k === 'cab').sort((a, b) => a.n - b.n);
+/* Todo array do relatório em PDF, também caixa sozinha (front fill) e array horizontal: o ID tem que existir em todos (Eder) */
+const canEdit = s => P.from === 'pdf' && P !== PUB && !P.example && edCabs(s).length > 0 && edCabs(s).every((i, x) => i.n === x + 1);
+const edRuns = s => { const r = []; edCabs(s).forEach((i, x) => { const l = r[r.length - 1]; const m = /^A15\b/.test(i.model) ? 'A15' : i.model; if (l && l.model === m) l.n++; else r.push({model: m, at: x, n: 1}); }); return r; };
+const edGroups = s => { const g = []; for (const i of edCabs(s)) { if (!i.lk) continue; if (g.length && g[g.length - 1][0].lk === i.lk) g[g.length - 1].push(i); else g.push([i]); } return g; };
+/* KS28 virado para trás é sempre a saída NL2 1 (Eder). As outras não repetem número no mesmo cabo. */
+const outs28 = g => { const rear = g.find(i => i.rear), used = new Set(rear ? [1] : []); for (const i of g) if (i === rear) i.nl = 1; else if (!i.nl || used.has(i.nl)) delete i.nl; else used.add(i.nl); };
+/* Regras de Eder: K1 sempre de 2 em 2; K1-SB sempre 1 por saída NL2, até 4 por cabo. Sem opção e sem link com outro modelo. As outras caixas o SE escolhe. */
+/* L1, L1D, L2 e L2D: um LA7.16 por caixa, igual em todos os projetos conferidos. Sem opção. */
+const LS = m => /^L[12]D?$/.test(m), own = m => m === 'K1-SB' || LS(m);
+const fix = m => m === 'K1' || own(m);
+const fixed2 = (c, x) => x > 0 && (c[x].ch || c[x - 1].ch || fix(c[x].model) || fix(c[x - 1].model));
+function fixK1(s, cut) { for (const r of edRuns(s)) { if (!fix(r.model)) continue; for (let i = 0; i < r.n; i++) cut[r.at + i] = r.model === 'K1' ? i % 2 === 0 : LS(r.model) || !i; if (r.at + r.n < cut.length) cut[r.at + r.n] = true; } }
+/* Array só de K1 e K1-SB, ou caixa sozinha: não há o que escolher, os links já entram prontos no relatório em PDF */
+function autoK1() { if (P.from === 'pdf') for (const s of P.sources) { const l = s.items.some(i => LS(i.model));
+  if (!canEdit(s) || !s.items.every(i => i.k === 'rig' || (fix(i.model) || edCabs(s).length === 1 || l && i.model === 'CS1') && !i.lk)) continue;
+  /* CS1 no mesmo array que L1 começa no LA7.16; o SE pode trocar */
+  if (l) for (const i of s.items) if (i.model === 'CS1') i.ch = CH[0];
+  relink(s, cuts(s)); } }
+/* KS21: no máximo 2 por circuito. CS1: no LA12X no máximo 2 em paralelo; no LA7.16, 2 por amplificador, sem paralelo, caixa 1 nos canais 1 a 4 e caixa 2 nos 5 a 8 (Eder).
+   ch = canais da caixa no LA7.16. */
+const two = (c, x) => [c[x], c[x - 1]].some(i => i.model === 'KS21' || i.model === 'CS1'), CH = ['1-4', '5-8'], L7 = 716;
+const chs = (s, r) => edCabs(s).slice(r.at, r.at + r.n).some(i => i.ch);
+function fixCS(s, cut) { for (const r of edRuns(s)) { if (r.model !== 'CS1' || !chs(s, r)) continue; edCabs(s).slice(r.at, r.at + r.n).forEach((i, x) => { i.ch = CH[x % 2]; cut[r.at + x] = true; }); if (r.at + r.n < cut.length) cut[r.at + r.n] = true; } }
+function relink(s, cut) {
+  fixK1(s, cut); fixCS(s, cut);
+  edCabs(s).forEach((i, x, c) => { if (x > 1 && !cut[x] && !cut[x - 1] && (two(c, x) || two(c, x - 1))) cut[x] = true; });
+  const c = edCabs(s), first = c.map((i, x) => !x || c[x - 1].lk !== i.lk), ids = c.map((i, x) => first[x] ? i.amp : 0); let k = 0, id = 0, nl = 0, q = [];
+  /* Um cabo tem 4 saídas. No K1-SB elas seguem a ordem das caixas; no KS28 (cardioide) não, então o SE escolhe uma por uma. q = saídas do cabo atual. */
+  c.forEach((i, x) => { const f = brk(i.model);
+    if (!x || cut[x] || f !== brk(c[x - 1].model) || f === 'K1-SB' && nl === 4 || f && i.model !== c[x - 1].model || f === 'KS28' && q.length === 4) { k++; id = ids[x]; nl = 1; q = []; }
+    else nl++;
+    if (f === 'KS28') q.push(i); else if (f) i.nl = nl; else delete i.nl;
+    i.lk = k; if (id) i.amp = id; else delete i.amp; });
+  c.forEach((i, x) => { if (i.ch === CH[1]) { if (c[x - 1].amp) i.amp = c[x - 1].amp; else delete i.amp; } });
+  for (const g of edGroups(s)) if (brk(g[0].model) === 'KS28') outs28(g);
+}
+const cuts = s => edCabs(s).map((i, x, c) => !x || !i.lk || c[x - 1].lk !== i.lk);
+const opts = r => r.model === 'K1' ? [2] : r.model === 'KS21' || r.model === 'CS1' ? [1, 2] : brk(r.model) ? [1, 2, 3, 4] : [1, 2, 3];
+/* Outros arrays com as mesmas caixas, na mesma ordem (o outro lado) */
+const twins = s => { const key = t => (cluster(t) ? 'g' : '') + edCabs(t).map(i => i.model + (i.col || '')).join('|'); return P.sources.filter(t => t !== s && canEdit(t) && key(t) === key(s)); };
+/* Sub cardioide no chão: o outro lado costuma ser espelhado (caixa para trás na outra ponta). Aí os links, saídas e IDs vão espelhados. */
+const mirror = (s, t) => { const r = x => edCabs(x).map(i => i.rear ? 1 : 0).join(''), a = r(s), b = r(t); return cluster(s) && a !== b && [...a].reverse().join('') === b; };
+const outSel = (t, i, list) => '<label class="row sub"><b>' + t + '</b><select data-edout="' + i.n + '"' + (list.length < 2 ? ' disabled' : '') + '>' + list.map(q => '<option value="' + q + '"' + (q === (i.nl || '') ? ' selected' : '') + '>' + (q || '-') + '</option>').join('') + '</select></label>';
+function editor(s) {
+  const c = edCabs(s), set = c.some(i => i.lk), l7 = c.every(i => i.ch || fix(i.model)), none = c.length < 2 || c.every(i => fix(i.model)), cut = cuts(s), tw = twins(s), names = esc(tw.map(t => t.name).join(', '));
+  const len = r => { if (!set) return 0; if (r.model === 'K1') return 2; if (chs(s, r)) return L7; const v = opts(r).find(q => Array.from({length: r.n}, (_, x) => x).every(x => cut[r.at + x] === (x % q === 0))); return r.n < v && !brk(r.model) ? 0 : v; };
+  return '<details class="ed"' + (edOpen ? ' open' : '') + '><summary>' + T('Set links and amplifier IDs') + '</summary><p>' + T('The PDF report does not bring the amplifier patch. Set it here before you create the crew link. The crew only reads it.') + '</p>' + (c.length < 2 || c.every(i => own(i.model)) ? '' : '<h3>' + T('Enclosures per circuit') + '</h3>') +
+    edRuns(s).map((r, x) => own(r.model) || c.length < 2 ? '' : '<div class="row"><b>' + esc(r.model) + (brk(r.model) ? '<small>' + T('DOSUB-LA8, enclosures per cable') + '</small>' : r.model === 'K1' ? '<small>' + T('Always 2 per circuit') + '</small>' : r.model === 'KS21' || r.model === 'CS1' ? '<small>' + (r.model === 'CS1' ? 'LA12X: ' : '') + T('2 per circuit at most') + '</small>' : '') + '</b>' + opts(r).map(q => '<button data-edq="' + x + '-' + q + '" aria-label="' + esc(r.model) + ', ' + q + '" aria-pressed="' + (len(r) === q) + '">' + q + '</button>').join('') + '</div>' + (r.model !== 'CS1' ? '' : '<div class="row"><b>CS1<small>LA7.16: ' + T('2 per amplifier, no link') + '</small></b><button data-edq="' + x + '-' + L7 + '" aria-label="CS1, LA7.16" aria-pressed="' + (len(r) === L7) + '">2</button></div>')).join('') +
+    (!set ? '' : (none || l7 ? '' : '<h3>' + T('Adjust one by one') + '</h3><p class="m">' + T('Tap between two enclosures to link or separate them.') + '</p><div class="strip">' +
+      c.map((i, x) => '<span><b>' + i.n + '</b>' + (c[x + 1] ? '<button data-edj="' + (x + 1) + '" aria-label="' + T('Link {0} and {1}', i.n, i.n + 1) + '" aria-pressed="' + !cut[x + 1] + '"' + (fixed2(c, x + 1) ? ' disabled' : '') + '></button>' : '') + '</span>').join('') + '</div>') +
+      '<h3>' + T('Amplifier ID, optional') + '</h3><p class="m">' + T('Use a number from 1 to 254.') + '</p>' +
+      edGroups(s).map((o, k, all) => [o, o[0].ch === CH[0] && all[k + 1]?.[0].ch === CH[1] ? all[k + 1] : []]).filter(([o]) => o[0].ch !== CH[1]).map(([o, w]) => [[...o, ...w], w]).map(([g, w]) => '<div class="lk1"><label class="row"><strong>' + ball(g[0].lk) + (w.length ? ' ' + ball(w[0].lk) : '') + '</strong><b>' + esc([...new Set(g.map(i => i.model))].join(', ')) + '<small>' + (g.length > 1 ? T('Enclosures {0} to {1}', g[0].n, g[g.length - 1].n) : T('Enclosure {0}', g[0].n)) + '</small></b>ID<input data-edid="' + g[0].lk + '"' + (w.length ? ' data-ed2="' + w[0].lk + '"' : '') + ' inputmode="numeric" autocomplete="off" maxlength="3" pattern="[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]" value="' + (g[0].amp || '') + '"></label>' + (brk(g[0].model) === 'KS28' ? g.map(i => outSel(T('Enclosure {0}', i.n) + (i.rear ? ', ' + T('rear facing') : '') + ', NL2', i, i === g.find(o => o.rear) ? [1] : g.some(o => o.rear) ? ['', 2, 3, 4] : ['', 1, 2, 3, 4])) : g[0].ch ? g.map(i => '<p class="sub">' + T('Enclosure {0}', i.n) + ', <b>Ch ' + i.ch + '</b></p>') : []).join('') + '</div>').join('') +
+      (tw.length ? '<h3 class="cp">' + T('Copy to the other side') + '</h3>' + tw.map((t, x) => '<div class="lk1"><label class="row"><b>' + esc(t.name) + '<small>' + T('First amplifier ID') + '</small></b>ID<input data-edfirst="' + x + '" value="' + esc(edVals[x]) + '" inputmode="numeric" autocomplete="off" maxlength="3" pattern="[1-9]\\d?|1\\d\\d|2[0-4]\\d|25[0-4]"></label></div>').join('') + '<p class="m">' + T('The other IDs follow the same sequence as this array. Leave it empty to copy only the links.') + '</p><button class="btn" data-edcopy>' + T('Copy links to {0}', names) + '</button>' : '') + (edNote ? '<p role="status">' + esc(edNote) + '</p>' : '') +
+      (none ? '' : '<button class="btn" data-edoff>' + T('Remove links') + '</button>')) + '</details>';
+}
+/* Todo clique da edição passa aqui. O link já criado deixa de valer, porque não traz a mudança. */
+function edit(s, D) {
+  const cut = cuts(s); edNote = ''; edVals = [];
+  if (!s.items.some(i => i.lk)) for (const r of edRuns(s)) if (brk(r.model)) for (let i = 0; i < r.n; i++) cut[r.at + i] = i % 4 === 0;
+  if (D.edq) { const [x, q] = D.edq.split('-').map(Number), r = edRuns(s)[x]; if (r.model === 'CS1') for (const i of edCabs(s).slice(r.at, r.at + r.n)) if (q === L7) i.ch = CH[0]; else delete i.ch;
+    for (let i = 0; i < r.n; i++) cut[r.at + i] = i % q === 0; const nx = r.at + r.n; if (nx < cut.length) cut[nx] = true; relink(s, cut); }
+  if (D.edj) { const x = +D.edj; cut[x] = !cut[x];
+    /* Ligar um par de KS21 ou CS1 solta as vizinhas, para não passar de 2 */
+    if (!cut[x]) { const c = edCabs(s); for (const y of [x - 1, x + 1]) if (y > 0 && y < c.length && (two(c, x) || two(c, y))) cut[y] = true; } relink(s, cut); }
+  if ('edoff' in D) for (const i of s.items) { delete i.lk; delete i.amp; delete i.nl; delete i.ch; }
+  if ('edcopy' in D) {
+    /* IDs do outro lado: mesma sequência deste array a partir do primeiro ID digitado. Sem ID neste array, um ID por circuito. Campo vazio não mexe nos IDs de lá. */
+    const tw = twins(s), g = edGroups(s), base = g.find(x => x[0].amp)?.[0].amp, el = [...document.querySelectorAll('[data-edfirst]')], done = [];
+    const nth = g.map((l, k) => g.slice(0, k + 1).filter(o => o[0].ch !== CH[1]).length - 1);
+    const plan = tw.map((t, x) => el[x]?.value ? g.map((l, k) => base ? l[0].amp ? +el[x].value + l[0].amp - base : 0 : +el[x].value + nth[k]) : null);
+    if (el.some(e => !e.validity.valid) || plan.some(p => p?.some((v, k) => v > 254 || v < 1 && !(base && !g[k][0].amp)))) { edVals = el.map(e => e.value); edNote = T('Not copied. Every amplifier ID must be from 1 to 254.'); return; }
+    tw.forEach((t, x) => {
+      const mi = mirror(s, t) && !edCabs(s).some(i => i.ch), from = mi ? [...edCabs(s)].reverse() : edCabs(s);
+      edCabs(t).forEach((i, x) => { const a = from[x]; if (brk(i.model) === 'KS28') { if (a.nl && !a.rear === !i.rear) i.nl = a.nl; else delete i.nl; } if (a.ch) i.ch = a.ch; else delete i.ch; }); relink(t, mi ? cut.map((_, x) => !x || cut[cut.length - x]) : [...cut]);
+      const ids = mi && plan[x] ? [...plan[x]].reverse() : plan[x], on = ids?.filter(Boolean); if (ids) for (const i of edCabs(t)) { const v = ids[i.lk - 1]; if (v) i.amp = v; else delete i.amp; }
+      done.push(t.name + (ids ? ' (' + (Math.min(...on) === Math.max(...on) ? 'ID ' + on[0] : T('ID {0} to {1}', Math.min(...on), Math.max(...on))) + ')' : '')); });
+    edNote = T('Links copied to {0}.', done.join(', ')) + (tw.every(t => edCabs(t).every(i => i.amp)) ? '' : ' ' + T('Set the missing amplifier IDs there.'));
+  }
+  syncFF(); link = ''; keep({stamp, P});
+}
+/* Saída NL2 do KS28, escolhida pelo SE. No K1-SB a ordem é sempre 1 a 4 (Eder). */
+function setOut(s, el) {
+  const cut = cuts(s), c = edCabs(s), i = c.find(i => i.n === +el.dataset.edout), v = +el.value;
+  for (const o of c) if (o.lk === i.lk && o.nl === v) delete o.nl;
+  if (v) i.nl = v; else delete i.nl;
+  relink(s, cut); syncFF(); link = ''; keep({stamp, P}); render(); $('[data-edout="' + el.dataset.edout + '"]')?.focus({preventScroll: true});
+}
+function typeAmp(s, el) {
+  const v = +el.value; for (const i of s.items) if (i.lk === +el.dataset.edid || i.lk === +el.dataset.ed2) { if (el.value && el.validity.valid) i.amp = v; else delete i.amp; }
+  syncFF(); link = ''; keep({stamp, P}); if ($('#cbl')) $('#cbl').outerHTML = cables(s); if ($('#dos')) $('#dos').outerHTML = dosNote(s); lock4(s);
+  document.querySelectorAll('.lks [data-nl]').forEach(e => { const i = edCabs(s).find(i => i.n === +e.dataset.nl); e.textContent = i.nl ? 'NL2 ' + i.nl : ''; });
+  const a = el.value && el.validity.valid; for (const k of [el.dataset.edid, el.dataset.ed2]) { const u = k && $('.lks u[data-l="' + k + '"]'); if (u) u.innerHTML = ball(k) + (a ? '<small>ID ' + v + '</small>' : ''); }
+}
+
+/* Front fill na saída NL2 4 do DOSUB-LA8 (Eder): sub com até 3 caixas e front fill A10 ou A15 com o mesmo ID de amplificador.
+   Só um circuito do front fill por ID, porque sobra uma saída só. Se há mais de um, ou um sub já usa a 4, nada muda sozinho: a tela avisa. */
+const FF = i => /^A1[05]\b/.test(i.model);
+function dosub(amp) {
+  if (!amp) return null;
+  const subs = P.sources.filter(s => edCabs(s).some(i => i.amp === amp && brk(i.model) === 'KS28')), u = subs.flatMap(s => edCabs(s).filter(i => i.amp === amp && brk(i.model) === 'KS28'));
+  const ff = P.sources.filter(s => edCabs(s).every(FF) && edCabs(s).some(i => i.amp === amp)), n = ff.reduce((n, s) => n + new Set(edCabs(s).filter(i => i.amp === amp).map(i => i.lk)).size, 0);
+  if (!u.length || !ff.length) return null;
+  const names = l => l.map(s => s.name).join(', ');
+  return {subs: names(subs), ff: names(ff), src: ff, state: u.length > 3 ? 'full' : n > 1 ? 'many' : u.some(i => i.nl === 4) ? 'used' : 'ok'};
+}
+function syncFF() { if (P.from === 'pdf') for (const s of P.sources) for (const i of edCabs(s)) if (FF(i)) { const d = dosub(i.amp); if (d?.state === 'ok' && d.src.includes(s)) i.nl = 4; else delete i.nl; } }
+/* Frase do front fill e do sub que dividem o mesmo DOSUB-LA8 */
+const dosNote = s => { const l = [...new Set(edCabs(s).map(i => i.amp).filter(Boolean))].map(a => [a, dosub(a)]).filter(([, d]) => d), me = edCabs(s).some(FF);
+  return '<div id="dos">' + l.filter(([a, d]) => me ? d.src.includes(s) : edCabs(s).some(i => i.amp === a && brk(i.model) === 'KS28')).map(([a, d]) => {
+    if (P.from !== 'pdf' && !d.src.some(x => edCabs(x).some(i => i.nl && i.amp === a))) return '';
+    const n = P.from === 'pdf' ? 4 : edCabs(d.src[0]).find(i => i.nl)?.nl;
+    return '<p class="' + (d.state === 'ok' || P.from !== 'pdf' ? 'pf' : 'pf bad') + '">' + (d.state === 'ok' || P.from !== 'pdf' ? T(me ? 'NL2 {0} of the DOSUB-LA8 breakout of {1}, amplifier ID {2}.' : 'NL2 {0} feeds {1}, amplifier ID {2}.', n, esc(me ? d.subs : d.ff), a) :
+      d.state === 'many' ? T('Amplifier ID {0} has more than one front fill circuit ({1}), and only NL2 4 is free.', a, esc(d.ff)) : d.state === 'used' ? T('NL2 4 is already used by a sub on amplifier ID {0}. Choose another output for the sub to free it for {1}.', a, esc(d.ff)) : T('No free NL2 output on amplifier ID {0}: {1} uses all four.', a, esc(d.subs))) + '</p>'; }).join('') + '</div>'; };
+/* A saída 4 sai da escolha do sub quando ela é do front fill */
+const lock4 = s => document.querySelectorAll('[data-edout]').forEach(e => { const i = edCabs(s).find(i => i.n === +e.dataset.edout), o = e.querySelector('option[value="4"]'); if (o) o.disabled = i.nl !== 4 && !!dosub(i.amp) && dosub(i.amp).state !== 'full'; });
+
+/* Seta do ângulo: aponta para a caixa com que o ângulo é medido, a de cima no voado e a de baixo no empilhado */
+const UP = '<svg class="dir" viewBox="0 0 14 26" aria-hidden="true"><path d="M7 25V3M1.5 9 7 2.5 12.5 9" fill="none" stroke="currentColor" stroke-width="3"/></svg>', DOWN = UP.replace('class="dir"', 'class="dir down"');
+/* Desenho do Panflex (pedido de Eder), visto por trás da caixa, na mesma ordem dos números: aba larga dourada = 55 ou mais, estreita cinza = 35, dourado claro = 45 (L1).
+   L1 e L2: um desenho por módulo, na ordem do arquivo. Outro valor fica só em número, com o asterisco e a nota. */
+/* Vale para toda caixa que traz Panflex (Eder): a largura da aba acompanha o valor */
+const FLAP = v => [Math.max(8, Math.min(27, Math.round(14 + (v - 35) * .6))), v < 40 ? 'f35' : v < 50 ? 'f45' : 'f55'];
+const flaps = v => { const l = v.split(' ').map(x => x.split('/')); return !l.every(m => m.length === 2 && m.every(x => /^\d{2}$/.test(x))) ? '' : l.map(([a, b]) => { const [p, q] = [FLAP(+a), FLAP(+b)]; return (
+  '<small class="fl" role="img" aria-label="Panflex ' + a + '/' + b + '"><b>' + a + '</b><svg viewBox="1 0 58 22"><path d="M28 4V18L' + (28 - p[0]) + ' 21V1Z" class="' + p[1] + '"/><path d="M32 4V18L' + (32 + q[0]) + ' 21V1Z" class="' + q[1] + '"/><rect x="28" y="3" width="4" height="16"/></svg><b>' + b + '</b></small>'); }).join(''); };
 function array(s) {
   const js = joints(s), [d, n] = tally(s), next = (stack(s) ? [...js].reverse() : js).find(j => !on(j));
   head(s.name, cabs(s) + (P.example ? '. ' + T('Fictional example') : ''), true, n ? d + '/' + n : '');
-  let h = '', k = 0;
-  s.items.forEach((it, i) => {
-    h += '<div class="cab ' + (it.k === 'rig' ? 'rig' : '') + '">' + (it.n ? '<span>' + it.n + '</span>' : '') + esc(it.model) + (it.side ? ', ' + esc(it.side) : '') + (it.rear ? ', ' + T('rear facing') : '') + (it.pan ? '<i class="pan' + (/ /.test(it.pan) ? ' many' : '') + '">Panflex' + (/ /.test(it.pan) ? '<sup>*</sup>' + pan(it).split(' ').map(v => '<b>' + esc(v) + '</b>').join('') : ' ' + esc(pan(it)) + '<sup>*</sup>') + '</i>' : '') + '</div>';
-    const j = js[k]; if (!j || j.a !== it) return;
-    const pair = it.n && j.b.n ? T('Between {0} and {1}', Math.min(it.n, j.b.n), Math.max(it.n, j.b.n)) : i ? T('Enclosure {0} to {1}', it.n || j.b.n, it.n ? j.b.model : it.model) : T('Enclosure {0} to bumper', it.n || j.b.n), changed = ticks[j.key] !== undefined && !on(j);
-    h += '<button class="j' + (on(j) ? ' on' : j === next ? ' next' : '') + '" data-j="' + k + '" aria-pressed="' + on(j) + '">' +
-      (fixed(j) ? '' : it.joint == null ? '<small>' + T('No angle in the file') + '</small>' : '<strong>' + nf(it.joint, 2) + '°</strong>') +
-      '<small>' + (fixed(j) ? '<b class="place">' + (!stack(s) && j.b.k === 'rig' ? T('{0} in place', esc(j.b.model)) : T('Enclosure {0} in place', Math.max(it.n || 0, j.b.n || 0))) + '</b>' : esc(pair)) + (changed ? '<br><b>' + T('Changed, check') + '</b>' : '') + '</small><em>' + CHECK + '</em></button>';
-    k++;
-  });
+  const ends = carts(s), up = stack(s), thick = !!js.length && ends.size > 0;
+  const same = (a, b) => a?.lk && a.lk === b?.lk, lks = s.items.some((i, x) => same(i, s.items[x + 1])) || s.items.some(i => i.lk && (i.amp || i.nl && FF(i) || LS(i.model) || P.from === 'pdf' && (canEdit(s) || edCabs(s).length > 1)));
+  const cable = (a, b) => a.nl !== b.nl || P.from === 'pdf' && brk(a.model);
+  /* Número no meio do grupo: na caixa do meio ou, com número par de caixas, entre as duas do meio. */
+  /* Link que cruza a linha do chariot: o L sobe para a linha não passar por cima */
+  const cross = it => thick && ends.has(up ? s.items[s.items.indexOf(it) + 1]?.n : it.n);
+  const mark = it => { if (!lks || !it.lk) return ''; const g = s.items.filter(x => same(x, it)), m = (g.length - 1) / 2; return g.indexOf(it) === Math.floor(m) ? '<u' + (m % 1 ? ' class="low' + (cross(it) ? ' off' : '') + '"' : '') + ' data-l="' + it.lk + '">' + ball(it.lk) + (it.amp ? '<small>ID ' + it.amp + '</small>' : '') + '</u>' : ''; };
+  /* Como na tabela do Soundvision, o ângulo fica na linha da própria caixa: é o ângulo com o elemento de cima (empilhado: com o de baixo). */
+  const row = new Map(js.map((j, k) => [up ? j.a : j.b, [j, k]]));
+  const h = s.items.map((it, i) => {
+    const [j, k] = row.get(it) || [], a = s.items[i - 1], b = s.items[i + 1], dn = lks && same(it, b), ab = lks && same(it, a);
+    if (it.k === 'rig' && !j) return '<div class="cab rig">' + esc(it.model) + '</div>';
+    const cls = (dn ? ' dn' + (cable(it, b) ? ' b1' : '') : '') + (ab ? ' up' + (cable(a, it) ? ' b0' : '') : ''), car = thick && ends.has(it.n) ? '<s class="car' + (up ? ' top' : '') + '"></s>' : '', nl = !lks ? '' : it.nl ? 'NL2 ' + it.nl : it.ch ? 'Ch ' + it.ch : '';
+    const num = '<span>' + (it.n || '') + '</span>', end = mark(it) + car;
+    if (!js.length && !s.items.some(i => i.pan)) return '<div class="bx lo' + cls + '">' + num + '<div class="t">' + esc(it.model) + (it.side ? ', ' + esc(it.side) : '') + (it.rear ? ', ' + T('rear facing') : '') + '</div>' + (nl ? '<i>' + nl + '</i>' : '') + end + '</div>';
+    const changed = j && ticks[j.key] !== undefined && !on(j);
+    const t = '<div class="t">' + esc(it.model) + (it.side ? '<small>' + esc(it.side) + '</small>' : '') + (it.rear ? '<small>' + T('rear facing') + '</small>' : '') +
+      (it.pan ? flaps(pan(it)) || ('<small>Panflex' + (/ /.test(it.pan) ? '<sup>*</sup>' + pan(it).split(' ').map(v => '<b>' + esc(v) + '</b>').join('') : ' <strong class="pv">' + esc(pan(it)) + '</strong><sup>*</sup>') + '</small>') : '') + (nl || lks && canEdit(s) && FF(it) ? '<small><b' + (FF(it) ? ' data-nl="' + it.n + '"' : '') + '>' + nl + '</b></small>' : '') + (changed ? '<small class="wr"><b>' + T('Changed, check') + '</b></small>' : '') + '</div>';
+    if (!j) return '<div class="bx' + cls + '">' + num + t + end + '</div>';
+    return '<button class="j' + (on(j) ? ' on' : j === next ? ' next' : '') + cls + '" data-j="' + k + '" aria-pressed="' + on(j) + '">' + num + t +
+      (fixed(j) ? '<span class="no">' + T('In place') + '</span>' : j.a.joint == null ? '<span class="no">' + T('No angle in the file') + '</span>' : '<strong>' + (up ? DOWN : UP) + nf(j.a.joint, 2) + '°</strong>') + '<em>' + CHECK + '</em>' + end + '</button>';
+  }).join('');
   if (cluster(s) && !js.length) {
-    const t = built(s); $('#main').innerHTML = '<h2>' + T('Assembly') + '</h2><p class="bump">' + t[0].toUpperCase() + t.slice(1) + '</p><p class="m">' + T(stack(s) && !flat(s) ? 'Seen from the audience. Enclosure 1 is at the bottom.' : 'Seen from the audience, left to right.') + '</p>' + boxes(s) + facing(s) + ventNotes([s]);
+    const t = built(s); $('#main').innerHTML = (canEdit(s) ? editor(s) : '') + '<h2>' + T('Assembly') + '</h2><p class="bump">' + t[0].toUpperCase() + t.slice(1) + '</p><p class="m">' + T(stack(s) && !flat(s) ? 'Seen from the audience. Enclosure 1 is at the bottom.' : 'Seen from the audience, left to right.') + '</p>' + boxes(s) + cables(s) + dosNote(s) + facing(s) + ventNotes([s]); lock4(s);
     return;
   }
-  $('#main').innerHTML = (/horizontal/.test(s.conf) ? '<p class="m">' + T('Horizontal array, in file order.') + '</p>' : stack(s) && s.items.length > 1 ? '<p class="m">' + T('Stacked. Enclosure 1 is at the bottom.') + '</p>' : '') +
+  $('#main').innerHTML = (canEdit(s) ? editor(s) : '') + (/horizontal/.test(s.conf) ? '<p class="m">' + T('Horizontal array, in file order.') + '</p>' : stack(s) && s.items.length > 1 ? '<p class="m">' + T('Stacked. Enclosure 1 is at the bottom.') + '</p>' : '') +
     ventNotes([s]) + (s.items.some(i => /^HF (Left|Right)$/.test(i.side)) ? '<p class="pf">' + T('HF Left and HF Right are seen from the front of the enclosure.') + '</p>' : '') +
-    (s.items.some(i => i.pan) ? '<p class="pf"><sup>*</sup> ' + T('Panflex values are always seen from behind the enclosure.') + '</p>' : '') + h +
+    (js.some(j => !fixed(j)) ? '<p class="pf">' + T(up ? 'The angle on each line is between that enclosure and the one the arrow points to, below it.' : /horizontal/.test(s.conf) ? 'The angle on each line is between that enclosure and the one the arrow points to, before it.' : 'The angle on each line is between that enclosure and the one the arrow points to, above it.') + '</p>' : '') +
+    (s.items.some(i => i.pan && !flaps(pan(i))) ? '<p class="pf"><sup>*</sup> ' + T('Panflex values are always seen from behind the enclosure.') + '</p>' : '') + (thick ? '<p class="pf">' + T('The thick line marks where a chariot ends.') + '</p>' : '') + (lks ? '<p class="pf">' + T(edCabs(s).every(i => LS(i.model)) ? 'Each numbered circle is one LA7.16 amplifier, one per enclosure.' : edCabs(s).length < 2 ? 'Each numbered circle is one amplifier circuit.' : s.items.some(i => i.amp) ? 'Each numbered circle is one amplifier circuit, with the amplifier ID below. The line joins the enclosures linked in parallel.' : 'Each numbered circle is one amplifier circuit. The line joins the enclosures linked in parallel.') + (s.items.some(i => LS(i.model)) && s.items.some(i => i.model === 'CS1') ? ' ' + T('On L1, each circle is one LA7.16 amplifier, one per enclosure.') : '') + (s.items.some(i => brk(i.model)) ? ' ' + T('DOSUB-LA8 breakout: one circle is one cable, NL2 is the output of each enclosure, and a straight line joins the enclosures on the same cable.') : '') + (P.from === 'pdf' && !canEdit(s) ? ' ' + T('Links and amplifier IDs were set by the system engineer. They are not in the PDF report.') : '') + '</p>' + dosNote(s) + '<div class="lks">' + h + '</div>' : h) +
     (d ? ask ? '<p>' + T('Clear the {0} ticks of this array?', d) + '</p><button class="btn pri" data-clear>' + T('Clear') + '</button><button class="btn" data-no>' + T('Cancel') + '</button>' : '<button class="btn" data-ask>' + T('Clear ticks') + '</button>' : '') +
     (warned ? '<p id="err" role="alert">' + T('This browser is not saving the ticks. They are lost when you close it.') + '</p>' : '');
+  lock4(s);
 }
 
 /* Número do furo no Soundvision = pickupHole do XML + base. A base muda com o bumper e só entra aqui depois de conferida por print:
@@ -648,8 +928,17 @@ const cluster = s => /stacked/.test(s.conf) && s.items.length && s.items.every(i
 const known = s => P.ax === 3 || stack(s);
 const cols = s => Math.max(1, ...s.items.map(i => i.col || 0));
 const boxes = s => cols(s) > 1 ? '<div class="cols">' + Array.from({length: cols(s)}, (_, c) => pile(s, s.items.filter(i => i.col === c + 1))).join('') + '</div>' : pile(s, s.items);
-const pile = (s, l) => '<div class="cl' + (stack(s) ? '' : s.lay === 'side' ? ' row flat' : ' row') + '">' + l.map(i => '<div' + (i.rear ? ' class="r"' : '') + '><b>' + i.n + '</b>' + (known(s) ? '<span>' + T(i.rear ? 'Rear' : 'Front') + '</span>' : '') + '</div>').join('') + '</div>';
+const pile = (s, l) => '<div class="cl' + (stack(s) ? '' : s.lay === 'side' ? ' row flat' : ' row') + '">' + l.map(i => '<div' + (i.rear ? ' class="r"' : '') + '><b>' + i.n + '</b>' + (known(s) ? '<span>' + T(i.rear ? 'Rear' : 'Front') + '</span>' : '') + (i.nl ? '<span>NL2 ' + i.nl + '</span>' : i.ch ? '<span>Ch ' + i.ch + '</span>' : '') + (i.lk && s.items.some(o => o.lk !== i.lk) ? ball(i.lk) : '') + '</div>').join('') + '</div>';
 const facing = s => { const r = s.items.filter(i => i.rear).map(i => i.n).sort((a, b) => a - b); return '<p class="' + (r.length ? 'pf' : 'm') + '">' + (!known(s) ? T('This link does not say which enclosures face the rear. Check in Soundvision.') : r.length ? T('Rear facing (cardioid): enclosure {0}', r.join(', ')) : T('All enclosures face the front.')) + '</p>'; };
+/* KS28 no chão: um cabo com breakout por bola, com as caixas dele */
+/* Número do circuito na bola, nas cores do código de resistor (Eder): 1 marrom a 9 branco, 0 preto.
+   De 10 em diante cada algarismo leva a sua cor, como no resistor. */
+const ball = n => '<i class="ball">' + [...String(n)].map(d => '<i class="r' + d + '">' + d + '</i>').join('') + '</i>';
+const cables = s => { const g = {}; for (const i of s.items) if (i.lk) (g[i.lk] ||= []).push(i); const l = Object.values(g), ed = canEdit(s);
+  if (!l.some(c => c.length > 1 || c[0].amp || c[0].nl)) return ed ? '<div id="cbl"></div>' : '';
+  return '<div id="cbl"><p class="pf">' + T(s.items.some(i => i.nl || i.lk && P.from === 'pdf' && brk(i.model)) ? 'DOSUB-LA8 breakout: one circle is one cable, and NL2 is the output of each enclosure.' : 'Each numbered circle is one amplifier circuit.') +
+    (P.from === 'pdf' && !ed ? ' ' + T('Links and amplifier IDs were set by the system engineer. They are not in the PDF report.') : '') + '</p>' +
+    l.map(c => '<p class="cir">' + ball(c[0].lk) + '<b>' + (c[0].amp ? 'ID ' + c[0].amp : '') + '</b><span>' + T(c.length > 1 ? 'Enclosures {0} to {1}' : 'Enclosure {0}', Math.min(...c.map(i => i.n)), Math.max(...c.map(i => i.n))) + (c[0].ch ? ', Ch ' + c[0].ch : '') + '</span></p>').join('') + '</div>'; };
 const flat = s => cols(s) > 1 && cols(s) === s.items.length;
 const built = s => T(flat(s) ? 'side by side' : stack(s) ? 'vertical stack' : s.lay === 'end' ? 'on end' : 'side by side') + (cols(s) > 1 && !flat(s) ? ', ' + T('{0} columns', cols(s)) : '') + (vent(s) ? ', ' + esc(vent(s)) : '');
 function spacing(k) {
@@ -665,7 +954,9 @@ const HELP = {
   en: [
     ["System engineer: send the project", {"web": ["Save the project report from Soundvision as PDF.", "Open FlySheet and tap Import from SV report. The file is read on this device and is not uploaded.", "Check the arrays against Soundvision.", "Type your name in Design by and tap Create crew link.", "Share or copy the link and send it to the crew.", "If the project changes, create and send a new link. The old link keeps showing the old project."], "art": ["Save the project report from Soundvision as PDF.", "Open this page with the account that can edit it and tap Import another SV report.", "Check the arrays against Soundvision.", "Tap Publish to the crew, type your name in Design by and tap Publish.", "Send the page link to the crew. The link stays the same, and each publication replaces the project."]}],
     ["Crew: start here", ["Open the link and check the project name and the date at the top.", "Tap a group, then an array. The groups are the ones from Soundvision.", "Use the Angles and Rigging tabs at the top."]],
-    ["Angles", ["On flown arrays, enclosure 1 is at the top. On stacked arrays, enclosure 1 is at the bottom.", "The large number is the angle between the two enclosures.", "Tap the row when the angle is set. The gold row is the next one. Grey rows with a tick are done.", "Enclosure 1 to bumper appears only when the file has an angle other than zero there.", "L2, L2D and A15 have no angle to set. Tick each enclosure when it is in place.", "HF Left, HF Right, Vent Left and Vent Right are seen from the front of the enclosure.", "Panflex values are always seen from behind the enclosure.", "L2 and L2D have four Panflex values per enclosure, from top to bottom as listed in Soundvision.", "Ticks stay on this phone. The rest of the crew does not see them.", "If a new version of the project changes an angle or a model, that row loses its tick and shows Changed, check. If the project name changes, the ticks start from zero."]],
+    ["Angles", ["On flown arrays, enclosure 1 is at the top. On stacked arrays, enclosure 1 is at the bottom.", "The large number is the angle of that enclosure, as in Soundvision: between it and the one above on flown arrays, or the one below on stacked arrays. The arrow points to that other enclosure.", "Tap the row when the angle is set. The gold row is the next one. Grey rows with a tick are done.", "Enclosure 1 has an angle and a tick only when its angle to the bumper is not zero in the file.", "L2, L2D and A15 have no angle to set. Tick each enclosure when it is in place.", "HF Left, HF Right, Vent Left and Vent Right are seen from the front of the enclosure.", "Panflex values and drawings are always seen from behind the enclosure. In the drawing, a wide gold side is 55 or more, a light gold side is 45 and a narrow grey side is 35.", "L2 and L2D have four Panflex values per enclosure, from top to bottom as listed in Soundvision.", "Ticks stay on this phone. The rest of the crew does not see them.", "If a new version of the project changes an angle or a model, that row loses its tick and shows Changed, check. If the project name changes, the ticks start from zero."]],
+    ["Links, amplifiers and chariots", ["On the left of the Angles tab, each numbered circle is one amplifier circuit, counted from enclosure 1, with the amplifier ID below it. The colors follow the resistor code: 1 brown, 2 red, 3 orange, 4 yellow, 5 green, 6 blue, 7 violet, 8 grey, 9 white, 0 black. No ID appears when the project has none.", "A curved line joins enclosures linked in parallel.", "K1-SB, KS28 and SB28 use one cable with a DOSUB-LA8 breakout. There, one circle is one cable, a straight line joins its enclosures, and NL2 is the output of each enclosure.", "A thick line marks where a chariot ends: 4 enclosures for K1, K2, K3 and K1-SB, 3 for KARA and KARA II. The count starts again when the model changes.", "L1 and L2 show no links."]],
+    ["System engineer: links and amplifier IDs", ["The PDF report does not bring the amplifier patch. Before you create the crew link, open an array, then Set links and amplifier IDs.", "K1 always goes 2 per circuit, and K1-SB always 1 per NL2 output, up to 4 per cable. KS21 goes 2 per circuit at most. CS1 goes 2 per circuit at most on LA12X, or 2 per amplifier on LA7.16: one on channels 1 to 4, the other on 5 to 8. L1 and L2 always go one LA7.16 per enclosure. For the other enclosures, choose how many go on each circuit, then adjust one by one if needed.", "Type the amplifier ID of each circuit. It is optional.", "On KS28 and SB28, choose the NL2 output of each enclosure. The one facing the rear is always NL2 1. When a front fill A10 or A15 has the same amplifier ID as a sub with up to 3 enclosures, it takes NL2 4.", "To copy to the other side, type the first amplifier ID of that side. The other IDs follow the same sequence. Leave it empty to copy only the links.", "The crew sees the links and cannot change them. If you change a link later, create and send a new crew link."]],
     ["Rigging", ["Pick points: position (X, Y, Z) and load of each point.", "Top trim: height of the top of enclosure 1.", "Bottom trim: tape at the front bottom edge of the last enclosure. It is the lowest corner when that enclosure points down.", "Site angle: negative points down, positive points up.", "Aiming: the azimuth in the Soundvision file.", "X, Y and heights are from the project origin.", "m, kg / ft, lb: changes the units on the screen. The system engineer's choice goes in the link, and each phone can change it. Feet are shown as feet and inches: 43' 3\".", "Subs: the Angles tab shows how the cluster is built (on end or vertical stack) and which enclosure faces the rear.", "Spacing, inside a group with stacked subs: center to center distance and the gap between neighbouring stacks.", "Hole: the front and rear pickup numbers in Soundvision. Shown for K2-BUMP with K2-BAR, K3-BUMP with K3-BAR, L1-BAR, L2-BAR, M-BUMP with MBAR and A15-BUMP. KS28-BUMP shows EXT or INT. For other bumpers with a choice of holes, check in Soundvision."]],
     ["Without internet", {"web": ["Open the link once with internet and wait for Ready to use offline.", "After that, the same browser on the same phone opens the link without a connection.", "Private browsing, or clearing the browser data, removes the ticks and the offline copy."], "art": ["This version needs internet to open.", "Private browsing, or clearing the browser data, removes the ticks."]}],
     ["Who can see the project", {"web": ["The project is inside the link and is not stored on a server.", "Anyone who has the link can see it, and a link that was sent cannot be withdrawn. Send it only to the crew."], "art": ["Anyone who can open this page can see the project."]}],
@@ -674,7 +965,9 @@ const HELP = {
   pt: [
     ["SE: enviar o projeto", {"web": ["Salve o relatório do projeto no Soundvision em PDF.", "Abra o FlySheet e toque em Importar do relatório do SV. O arquivo é lido neste aparelho e não é enviado para nenhum lugar.", "Confira os arrays com o Soundvision.", "Digite seu nome em Design by e toque em Criar link para a equipe.", "Compartilhe ou copie o link e mande para a equipe.", "Se o projeto mudar, crie e mande um link novo. O link antigo continua mostrando o projeto antigo."], "art": ["Salve o relatório do projeto no Soundvision em PDF.", "Abra esta página com a conta que pode editar e toque em Importar outro relatório do SV.", "Confira os arrays com o Soundvision.", "Toque em Publicar para a equipe, digite seu nome em Design by e toque em Publicar.", "Mande o link da página para a equipe. O link é sempre o mesmo, e cada publicação substitui o projeto."]}],
     ["Equipe: comece aqui", ["Abra o link e confira o nome do projeto e a data no topo.", "Toque em um grupo e depois em um array. Os grupos são os do Soundvision.", "Use as abas Ângulos e Rigging no topo."]],
-    ["Ângulos", ["Nos arrays voados, a caixa 1 é a de cima. Nos empilhados, a caixa 1 é a de baixo.", "O número grande é o ângulo entre as duas caixas.", "Toque na linha quando o ângulo estiver colocado. A linha dourada é a próxima. As linhas cinza com marcação estão prontas.", "Caixa 1 com o bumper só aparece quando o arquivo traz ali um ângulo diferente de zero.", "L2, L2D e A15 não têm ângulo para ajustar. Marque cada caixa quando estiver colocada.", "HF Left, HF Right, Vent Left e Vent Right são olhando de frente para a caixa.", "Os valores do Panflex são sempre olhando por trás da caixa.", "L2 e L2D têm quatro valores de Panflex por caixa, de cima para baixo como na lista do Soundvision.", "As marcações ficam neste celular. O resto da equipe não vê.", "Se uma nova versão do projeto mudar um ângulo ou um modelo, a linha perde a marcação e mostra Mudou, confira. Se o nome do projeto mudar, as marcações começam do zero."]],
+    ["Ângulos", ["Nos arrays voados, a caixa 1 é a de cima. Nos empilhados, a caixa 1 é a de baixo.", "O número grande é o ângulo da caixa da linha, como no Soundvision: entre ela e a de cima nos arrays voados, ou a de baixo nos empilhados. A seta aponta para essa outra caixa.", "Toque na linha quando o ângulo estiver colocado. A linha dourada é a próxima. As linhas cinza com marcação estão prontas.", "A caixa 1 só tem ângulo e marcação quando o ângulo dela com o bumper não é zero no arquivo.", "L2, L2D e A15 não têm ângulo para ajustar. Marque cada caixa quando estiver colocada.", "HF Left, HF Right, Vent Left e Vent Right são olhando de frente para a caixa.", "Os valores e desenhos do Panflex são sempre olhando por trás da caixa. No desenho, o lado largo dourado é 55 ou mais, o dourado claro é 45 e o lado estreito cinza é 35.", "L2 e L2D têm quatro valores de Panflex por caixa, de cima para baixo como na lista do Soundvision.", "As marcações ficam neste celular. O resto da equipe não vê.", "Se uma nova versão do projeto mudar um ângulo ou um modelo, a linha perde a marcação e mostra Mudou, confira. Se o nome do projeto mudar, as marcações começam do zero."]],
+    ["Links, amplificadores e chariots", ["À esquerda da aba Ângulos, cada bola numerada é um circuito do amplificador, contado a partir da caixa 1, com o ID do amplificador embaixo. As cores seguem o código de resistor: 1 marrom, 2 vermelho, 3 laranja, 4 amarelo, 5 verde, 6 azul, 7 violeta, 8 cinza, 9 branco, 0 preto. Sem ID no projeto, ele não aparece.", "A linha curva une as caixas ligadas em paralelo.", "K1-SB, KS28 e SB28 usam um cabo com breakout DOSUB-LA8. Neles, uma bola é um cabo, a linha reta une as caixas dele, e NL2 é a saída de cada caixa.", "A linha grossa marca onde acaba um chariot: 4 caixas em K1, K2, K3 e K1-SB, 3 em KARA e KARA II. A contagem recomeça quando muda o modelo.", "L1 e L2 não mostram links."]],
+    ["SE: links e IDs dos amplificadores", ["O relatório em PDF não traz o patch dos amplificadores. Antes de criar o link da equipe, abra um array e depois Definir links e IDs dos amplificadores.", "A K1 vai sempre 2 por circuito, e o K1-SB sempre 1 por saída NL2, até 4 por cabo. O KS21 vai no máximo 2 por circuito. O CS1 vai no máximo 2 por circuito no LA12X, ou 2 por amplificador no LA7.16: uma caixa nos canais 1 a 4 e a outra nos 5 a 8. L1 e L2 vão sempre um LA7.16 por caixa. Para as outras caixas, escolha quantas vão em cada circuito e, se precisar, ajuste uma a uma.", "Digite o ID do amplificador de cada circuito. É opcional.", "No KS28 e no SB28, escolha a saída NL2 de cada caixa. A que fica virada para trás é sempre NL2 1. Quando um front fill A10 ou A15 tem o mesmo ID de amplificador de um sub com até 3 caixas, ele fica com o NL2 4.", "Para copiar para o outro lado, digite o primeiro ID do amplificador daquele lado. Os outros seguem a mesma sequência. Deixe vazio para copiar só os links.", "A equipe vê os links e não pode mudar. Se você mudar um link depois, crie e mande um novo link da equipe."]],
     ["Rigging", ["Pick points: posição (X, Y, Z) e carga de cada ponto.", "Top trim: altura do topo da caixa 1.", "Bottom trim: trena na borda inferior da frente da última caixa. É a quina mais baixa quando essa caixa aponta para baixo.", "Site angle: negativo aponta para baixo, positivo aponta para cima.", "Aiming: o azimute do arquivo do Soundvision.", "X, Y e alturas são a partir da origem do projeto.", "m, kg / ft, lb: troca as unidades na tela. A escolha do SE vai no link, e cada telefone pode trocar. Feet aparecem em pés e polegadas: 43' 3\".", "Subs: a aba Ângulos mostra como o cluster é montado (on end ou empilhado na vertical) e qual caixa fica virada para trás.", "Espaçamento, dentro de um grupo com subs empilhados: distância de centro a centro e o vão entre pilhas vizinhas.", "Furo: os números de Front e Rear dos pickups no Soundvision. Aparece no K2-BUMP com K2-BAR, no K3-BUMP com K3-BAR, no L1-BAR, no L2-BAR, no M-BUMP com MBAR e no A15-BUMP. O KS28-BUMP mostra EXT ou INT. Em outros bumpers com escolha de furo, confira no Soundvision."]],
     ["Sem internet", {"web": ["Abra o link uma vez com internet e espere aparecer Pronto para usar sem internet.", "Depois disso, o mesmo navegador no mesmo celular abre o link sem conexão.", "Navegação privada ou limpar os dados do navegador apaga as marcações e a cópia sem internet."], "art": ["Esta versão precisa de internet para abrir.", "Navegação privada ou limpar os dados do navegador apaga as marcações."]}],
     ["Quem pode ver o projeto", {"web": ["O projeto vai dentro do link e não fica guardado em servidor.", "Quem tiver o link consegue ver, e um link enviado não pode ser cancelado. Mande só para a equipe."], "art": ["Quem consegue abrir esta página vê o projeto."]}],
@@ -683,7 +976,9 @@ const HELP = {
   es: [
     ["SE: enviar el proyecto", {"web": ["Guardar el informe del proyecto de Soundvision en PDF.", "Abrir FlySheet y tocar Importar del informe de SV. El archivo se lee en este dispositivo y no se sube a ningún sitio.", "Comprobar los arrays con Soundvision.", "Escribir el nombre en Design by y tocar Crear enlace para el equipo.", "Compartir o copiar el enlace y enviarlo al equipo.", "Si el proyecto cambia, crear y enviar un enlace nuevo. El enlace antiguo sigue mostrando el proyecto antiguo."], "art": ["Guardar el informe del proyecto de Soundvision en PDF.", "Abrir esta página con la cuenta que puede editarla y tocar Importar otro informe de SV.", "Comprobar los arrays con Soundvision.", "Tocar Publicar para el equipo, escribir el nombre en Design by y tocar Publicar.", "Enviar el enlace de la página al equipo. El enlace es siempre el mismo y cada publicación sustituye el proyecto."]}],
     ["Equipo: empezar aquí", ["Abrir el enlace y comprobar el nombre del proyecto y la fecha arriba.", "Tocar un grupo y después un array. Los grupos son los de Soundvision.", "Usar las pestañas Ángulos y Rigging de arriba."]],
-    ["Ángulos", ["En los arrays volados, la caja 1 es la de arriba. En los apilados, la caja 1 es la de abajo.", "El número grande es el ángulo entre las dos cajas.", "Tocar la fila cuando el ángulo esté puesto. La fila dorada es la siguiente. Las filas grises con marca están listas.", "Caja 1 con el bumper solo aparece cuando el archivo trae ahí un ángulo distinto de cero.", "L2, L2D y A15 no tienen ángulo que ajustar. Marcar cada caja cuando esté colocada.", "HF Left, HF Right, Vent Left y Vent Right son mirando la caja de frente.", "Los valores del Panflex son siempre mirando la caja desde atrás.", "L2 y L2D tienen cuatro valores de Panflex por caja, de arriba abajo como en la lista de Soundvision.", "Las marcas se quedan en este teléfono. El resto del equipo no las ve.", "Si una nueva versión del proyecto cambia un ángulo o un modelo, la fila pierde la marca y muestra Cambió, comprobar. Si cambia el nombre del proyecto, las marcas empiezan de cero."]],
+    ["Ángulos", ["En los arrays volados, la caja 1 es la de arriba. En los apilados, la caja 1 es la de abajo.", "El número grande es el ángulo de la caja de la línea, como en Soundvision: entre ella y la de arriba en los arrays volados, o la de abajo en los apilados. La flecha apunta a esa otra caja.", "Tocar la fila cuando el ángulo esté puesto. La fila dorada es la siguiente. Las filas grises con marca están listas.", "La caja 1 solo tiene ángulo y marca cuando su ángulo con el bumper no es cero en el archivo.", "L2, L2D y A15 no tienen ángulo que ajustar. Marcar cada caja cuando esté colocada.", "HF Left, HF Right, Vent Left y Vent Right son mirando la caja de frente.", "Los valores y dibujos del Panflex son siempre mirando la caja desde atrás. En el dibujo, el lado ancho dorado es 55 o más, el dorado claro es 45 y el lado estrecho gris es 35.", "L2 y L2D tienen cuatro valores de Panflex por caja, de arriba abajo como en la lista de Soundvision.", "Las marcas se quedan en este teléfono. El resto del equipo no las ve.", "Si una nueva versión del proyecto cambia un ángulo o un modelo, la fila pierde la marca y muestra Cambió, comprobar. Si cambia el nombre del proyecto, las marcas empiezan de cero."]],
+    ["Enlaces, amplificadores y chariots", ["A la izquierda de la pestaña Ángulos, cada círculo numerado es un circuito del amplificador, contado desde la caja 1, con el ID del amplificador debajo. Los colores siguen el código de resistencias: 1 marrón, 2 rojo, 3 naranja, 4 amarillo, 5 verde, 6 azul, 7 violeta, 8 gris, 9 blanco, 0 negro. Sin ID en el proyecto, no aparece.", "La línea curva une las cajas conectadas en paralelo.", "K1-SB, KS28 y SB28 usan un cable con breakout DOSUB-LA8. En ellos, un círculo es un cable, la línea recta une sus cajas y NL2 es la salida de cada caja.", "La línea gruesa marca dónde termina un chariot: 4 cajas en K1, K2, K3 y K1-SB, 3 en KARA y KARA II. La cuenta empieza de nuevo cuando cambia el modelo.", "L1 y L2 no muestran enlaces."]],
+    ["SE: enlaces e ID de los amplificadores", ["El informe en PDF no trae el patch de los amplificadores. Antes de crear el enlace para el equipo, abrir un array y después Definir enlaces e ID de los amplificadores.", "La K1 va siempre 2 por circuito, y el K1-SB siempre 1 por salida NL2, hasta 4 por cable. El KS21 va máximo 2 por circuito. El CS1 va máximo 2 por circuito en LA12X, o 2 por amplificador en LA7.16: una caja en los canales 1 a 4 y la otra en los 5 a 8. L1 y L2 van siempre un LA7.16 por caja. Para las otras cajas, elegir cuántas van en cada circuito y, si hace falta, ajustar una a una.", "Escribir el ID del amplificador de cada circuito. Es opcional.", "En KS28 y SB28, elegir la salida NL2 de cada caja. La que va orientada hacia atrás es siempre NL2 1. Cuando un front fill A10 o A15 tiene el mismo ID de amplificador que un sub de hasta 3 cajas, usa la NL2 4.", "Para copiar al otro lado, escribir el primer ID del amplificador de ese lado. Los demás siguen la misma secuencia. Dejarlo vacío para copiar solo los enlaces.", "El equipo ve los enlaces y no puede cambiarlos. Si se cambia un enlace después, crear y enviar un nuevo enlace para el equipo."]],
     ["Rigging", ["Pick points: posición (X, Y, Z) y carga de cada punto.", "Top trim: altura de la parte superior de la caja 1.", "Bottom trim: cinta métrica en el borde inferior frontal de la última caja. Es la esquina más baja cuando esa caja apunta hacia abajo.", "Site angle: negativo apunta hacia abajo, positivo apunta hacia arriba.", "Aiming: el azimut del archivo de Soundvision.", "X, Y y alturas desde el origen del proyecto.", "m, kg / ft, lb: cambia las unidades en la pantalla. La elección del SE va en el enlace, y cada teléfono puede cambiarla. Los pies aparecen en pies y pulgadas: 43' 3\".", "Subs: la pestaña Ángulos muestra cómo se monta el cluster (on end o apilado en vertical) y qué caja va orientada hacia atrás.", "Separación, dentro de un grupo con subs apilados: distancia de centro a centro y el hueco entre pilas vecinas.", "Agujero: los números de Front y Rear de los pickups en Soundvision. Aparece en el K2-BUMP con K2-BAR, en el K3-BUMP con K3-BAR, en el L1-BAR, en el L2-BAR, en el M-BUMP con MBAR y en el A15-BUMP. El KS28-BUMP muestra EXT o INT. En otros bumpers con elección de agujero, comprobar en Soundvision."]],
     ["Sin internet", {"web": ["Abrir el enlace una vez con internet y esperar a que aparezca Listo para usar sin internet.", "Después, el mismo navegador en el mismo teléfono abre el enlace sin conexión.", "La navegación privada o borrar los datos del navegador elimina las marcas y la copia sin internet."], "art": ["Esta versión necesita internet para abrirse.", "La navegación privada o borrar los datos del navegador elimina las marcas."]}],
     ["Quién puede ver el proyecto", {"web": ["El proyecto va dentro del enlace y no se guarda en un servidor.", "Quien tenga el enlace puede verlo, y un enlace enviado no se puede anular. Enviarlo solo al equipo."], "art": ["Quien puede abrir esta página ve el proyecto."]}],
@@ -710,13 +1005,14 @@ function render() {
   else if (view() === '#campos' && P.dump) { head(T('File fields'), T('Sample of the largest flown array'), true); $('#main').innerHTML = '<button class="btn pri" data-copy>' + T('Copy') + '</button><pre>' + esc(P.dump) + '</pre>'; }
   else list();
 }
-const go = v => { location.hash = href(v); };
+const go = v => { edNote = ''; location.hash = href(v); };
 addEventListener('hashchange', () => { if (WEB && tokenOf() !== token) { openLink(); P = PUB || EXAMPLE; link = ''; se = null; } ask = false; err = ''; render(); scrollTo(0, 0); });
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) location.replace(href(b.dataset.tab)); });
 $('#back').addEventListener('click', () => go('lista'));
-$('#main').addEventListener('toggle', e => { const k = e.target.dataset.g; if (k === undefined) return; opened[P.name + '|' + k] = e.target.open; save('montagem.grupos.v1', opened); if ($('#all')) $('#all').textContent = T($('.g[open]') ? 'Collapse all' : 'Expand all'); }, true);
+$('#main').addEventListener('toggle', e => { if (e.target.className === 'ed') { edOpen = e.target.open; return; } const k = e.target.dataset.g; if (k === undefined) return; opened[P.name + '|' + k] = e.target.open; save('montagem.grupos.v1', opened); if ($('#all')) $('#all').textContent = T($('.g[open]') ? 'Collapse all' : 'Expand all'); }, true);
 $('#main').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const D = b.dataset, s = cur();
+  if (D.edq || D.edj || 'edcopy' in D || 'edoff' in D) { edit(s, D); render(); return (D.edq ? $('[data-edq="' + D.edq + '"]') : D.edj ? $('[data-edj="' + D.edj + '"]') : $('.ed summary'))?.focus({preventScroll: true}); }
   if (D.unit) { setUnit(D.unit); render(); return $('[data-unit="' + D.unit + '"]')?.focus({preventScroll: true}); }
   if (D.go) return go(D.go);
   if ('all' in D) { const o = !$('.g[open]'); document.querySelectorAll('.g').forEach(g => { g.open = o; }); return; }
@@ -735,15 +1031,50 @@ $('#main').addEventListener('click', e => {
   if ('clear' in D) { for (const j of joints(s)) delete ticks[j.key]; ask = false; save('montagem.ticks.v1', ticks); }
   render(); if (D.j) $('[data-j="' + D.j + '"]')?.focus({preventScroll: true});
 });
-$('#main').addEventListener('input', e => { if (e.target.id === 'seIn') WEB ? typeName(e.target.value) : se = e.target.value; });
+$('#main').addEventListener('input', e => { if (e.target.dataset.edid) return typeAmp(cur(), e.target); if (e.target.dataset.edout) return setOut(cur(), e.target); if (e.target.id === 'seIn') WEB ? typeName(e.target.value) : se = e.target.value; });
 $('#file').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try { P = /\.pdf$/i.test(f.name) || f.type === 'application/pdf' ? report(await pdfText(await f.arrayBuffer())) : parse(await f.text()); P.unit ||= load(UNITS, {}).unit; if (WEB) { P.se = load('montagem.se.v1', ''); PUB = null; token = ''; broken = false; link = ''; history.replaceState(null, '', '#lista'); } err = keep({stamp, P}) ? '' : 'Project open, but it could not be saved on this phone.'; } catch (x) { err = x.message; }
+  try { P = /\.pdf$/i.test(f.name) || f.type === 'application/pdf' ? report(await pdfText(await f.arrayBuffer())) : parse(await f.text()); autoK1(); P.unit ||= load(UNITS, {}).unit; if (WEB) { P.se = load('montagem.se.v1', ''); PUB = null; token = ''; broken = false; link = ''; history.replaceState(null, '', '#lista'); } err = keep({stamp, P}) ? '' : 'Project open, but it could not be saved on this phone.'; } catch (x) { err = x.message; }
   note = ''; asking = false; se = null;
   render(); scrollTo(0, 0);
 });
 render();
 if (WEB && 'serviceWorker' in navigator && location.protocol === 'https:' || WEB && location.hostname === 'localhost') navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { offline = true; if (!cur() && document.activeElement?.id !== 'seIn') render(); }).catch(() => {});
+
+/* Aviso depois da atualização: uma vez por aparelho, e nunca no primeiro uso. */
+const SEEN = 'flysheet.version.v1';
+{
+  const old = load(SEEN, '');
+  if (old !== VERSION && save(SEEN, VERSION) && (old || USED)) {
+    const d = document.createElement('dialog'); d.className = 'pop'; d.setAttribute('aria-labelledby', 'popT');
+    d.innerHTML = '<h2 id="popT">' + T('FlySheet updated to {0}', VERSION) + '</h2><ul>' + [...NEWS, ...(PUB ? [] : [NEWSE])].map(x => '<li>' + T(x) + '</li>').join('') + '</ul><button class="btn pri" autofocus>OK</button>';
+    document.body.append(d); d.querySelector('button').addEventListener('click', () => d.close()); d.addEventListener('close', () => d.remove()); d.showModal();
+  }
+}
+/* App aberto quando sai versão nova: avisa e só recarrega se a pessoa tocar em Atualizar. version.json sai do build.py. */
+if (WEB && location.protocol !== 'file:') {
+  const newer = v => { const [a, b] = [v, VERSION].map(x => String(x).split('.').map(Number)); const k = [0, 1, 2].find(i => a[i] !== b[i]); return k !== undefined && a[k] > b[k]; };
+  let last = 0, later = '';
+  const bar = v => {
+    const u = document.createElement('div'); u.id = 'upd'; u.setAttribute('role', 'status');
+    u.innerHTML = '<div><p><b>' + T('New version available') + '</b><span>' + T('The angles you ticked are kept.') + '</span></p><button class="btn" data-later>' + T('Later') + '</button><button class="btn pri" data-now>' + T('Update') + '</button></div>';
+    u.querySelector('[data-later]').addEventListener('click', () => { later = v; u.remove(); });
+    u.querySelector('[data-now]').addEventListener('click', async e => {
+      const b = e.target; b.disabled = true; b.textContent = T('Updating…');
+      try {
+        const a = await fetch('./?v=' + v, {cache: 'reload'}); if (!a.ok) throw 0; /* com ?v= o sw.js não responde com a cópia antiga */
+        if (window.caches) for (const k of await caches.keys()) if (k.startsWith('flysheet-')) await (await caches.open(k)).put('./', a.clone());
+        location.reload();
+      } catch (x) { b.disabled = false; b.textContent = T('Update'); u.querySelector('span').textContent = T('Could not update. Check the internet and try again.'); }
+    });
+    document.body.append(u);
+  };
+  const look = async () => {
+    if (document.hidden || $('#upd') || Date.now() - last < 60000) return; last = Date.now();
+    try { const r = await fetch('version.json', {cache: 'no-store'}); if (!r.ok) return; const {v} = await r.json(); if (newer(v) && v !== later && !$('#upd')) bar(v); } catch (e) {}
+  };
+  look(); addEventListener('visibilitychange', look); addEventListener('online', look); setInterval(look, 15 * 60000);
+}
 
 }
 </script>

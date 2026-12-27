@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-lRl93CRmQSLTW+oXAE8Mh4VjHzkmmtxff7DzgyYnm8o=' 'sha256-F6l9fWBhzLFLnTv+WvK+Tla/4EvojNEqKxtbhMXcNcw='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-lRl93CRmQSLTW+oXAE8Mh4VjHzkmmtxff7DzgyYnm8o=' 'sha256-BjaP2IK74Pgo69TP206to356AwMAv0BxY1nUMn2l2bI='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FlySheet</title>
 <meta name="flysheet" content="web">
 <meta name="description" content="Array angles and rigging data from a Soundvision report, for the crew. Not an official L-Acoustics app.">
@@ -154,7 +154,7 @@ self.FlyLink = (() => {
 <script>
 {
 /* Versão do app: aparece no rodapé. Subir a cada publicação. */
-const VERSION = '1.2.8';
+const VERSION = '1.2.9';
 /* O que mudou, mostrado uma vez em cada aparelho depois da atualização. Trocar a lista a cada VERSION. NEWSE só para o SE. */
 const NEWS = ['Angles tab: the line on the left joins the enclosures linked in parallel, with the circuit number and the amplifier ID when the project has them.', 'K1-SB, KS28 and SB28 show the NL4 output of the DOSUB-LA8 breakout.', 'An arrow points to the enclosure each angle is measured from, and a thick line marks where a chariot ends.', 'Panflex drawing on each enclosure.'],
   NEWSE = 'System engineer: with the PDF report, set the links and amplifier IDs before you create the crew link.';
@@ -387,15 +387,27 @@ const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 
 /* Projeto: {name, exported, example, units, sources:[{id,name,group,conf,items:[{k:'cab'|'rig',model,n,joint,pan,rear}],kg,top,base,site,gap,x,y,az,bsite,points:[{end,x,y,z,kg}]}], dump}
    items vai de cima para baixo. joint = ângulo entre este elemento e o de baixo; null = não há ângulo no arquivo. */
-const fly = (name, group, bump, cabs, rg) => ({id: name, name, group, conf: 'vertical_flown', ...rg,
-  items: [{k: 'rig', model: bump}, ...cabs.map(([model, joint], i) => ({k: 'cab', model, n: i + 1, joint, pan: ''}))]});
-const k2 = [1, 1, 1, 2, 2, 3, 3, 4, 5, 7, 10, null].map(a => ['K2', a]), kara = [1, 1, 2, 2, 3, 4, 5, null].map(a => ['KARA II', a]);
-const pts = (x, y, z, f, b) => [{end: 'front', x, y, z, kg: f}, {end: 'rear', x: x - 1, y, z, kg: b}];
-const rgM = {kg: 900, top: 10, base: 5.8, site: -1, bsite: -40, x: 0, y: 8, az: 90, gap: 1, points: pts(.2, 8, 10.3, 500, 400)}, rgO = {kg: 300, top: 8.5, base: 6.4, site: 0, bsite: -18, x: 0, y: 14, az: 90, gap: 1, points: pts(.2, 14, 8.7, 180, 120)};
-/* Sub cardioide no chão: três KS28 em pé, vistos da plateia. O lado R é o espelho do L, com os mesmos números (Eder): a caixa para trás é a 3 nos dois */
-const gsub = (name, x, order, mir) => ({id: name, name, group: 'Ground subs', conf: 'horizontal_stacked', lay: 'end', kg: 237, w: 1.67, top: null, base: 0, site: 0, bsite: 0, az: 0, x, y: 2, gap: null, points: [],
-  items: order.map(n => ({k: 'cab', model: 'KS28', n, joint: null, pan: '', side: '', rear: n === 3})), ...(mir ? {mir} : {})});
-const EXAMPLE = {ax: 3, name: 'Example', example: true, sources: [fly('Main L', 'Mains', 'K2-BUMP', k2, rgM), fly('Main R', 'Mains', 'K2-BUMP', k2, rgM), fly('Out L', 'Outs', 'M-BUMP', kara, rgO), fly('Out R', 'Outs', 'M-BUMP', kara, rgO), gsub('Sub L', 4, [1, 2, 3]), gsub('Sub R', -4, [3, 2, 1], 'Sub L')]};
+const fly = (name, group, bump, cabs, rg) => ({id: name, name, group, conf: 'vertical_flown', gap: 1, ...rg,
+  items: [{k: 'rig', model: bump}, ...cabs.map((c, i) => ({k: 'cab', n: i + 1, side: '', rear: false, ...c}))]});
+/* Exemplo fictício, com tudo o que o app mostra: Panflex, circuitos, IDs, NL4 e front fill. sg = 1 no L e -1 no R; o ID do R é o do L + 100.
+   Circuitos só com o mesmo Panflex, e o assimétrico do R é o espelho do L (Eder). */
+const demo = (side, sg, id) => {
+  const pts = (f, r, z, a, b) => [{end: 'front', x: sg * f[0], y: f[1], z, kg: a}, {end: 'rear', x: sg * r[0], y: r[1], z, kg: b}], mid = sg > 0 ? '35/55' : '55/35';
+  const k2 = [1, 1, 1, 2, 2, 3, 3, 4, 5, 7, 10, null].map((joint, i) => ({model: 'K2', joint, pan: i < 4 ? '35/35' : i < 8 ? mid : '55/55', lk: (i >> 1) + 1, amp: id + 11 + (i >> 1)}));
+  const kara = [1, 1, 2, 2, 3, 4, 5, null].map((joint, i) => ({model: 'KARA II', joint, pan: i < 4 ? '35/35' : '55/55', lk: (i >> 1) + 1, amp: id + 21 + (i >> 2)}));
+  const l2 = ['L2', 'L2', 'L2D'].map((model, i) => ({model, joint: null, pan: ['35/35 35/35 35/35 35/35', [mid, mid, mid, mid].join(' '), '55/55 55/55 60/60 70/70'][i], lk: i + 1, amp: id + 41 + i}));
+  /* Três KS28 em pé, vistos da plateia: o R é o espelho do L com os mesmos números. A caixa para trás fica na NL4 1 e o front fill, com o mesmo ID, na 4. */
+  const subs = (sg > 0 ? [1, 2, 3] : [3, 2, 1]).map(n => ({k: 'cab', model: 'KS28', n, joint: null, pan: '', side: '', rear: n === 3, lk: 1, amp: id + 31, nl: 4 - n}));
+  const ground = {group: 'Ground subs', bsite: 0, gap: null, points: [], top: null};
+  return [
+    fly('Main ' + side, 'Mains', 'K2-BUMP', k2, {kg: 900, top: 10, base: 5.8, site: -1, bsite: -40, x: sg * 8, y: 0, az: 0, points: pts([8, .2], [8, -.8], 10.3, 500, 400)}),
+    fly('Out ' + side, 'Outs', 'M-BUMP', kara, {kg: 300, top: 8.5, base: 6.4, site: 0, bsite: -18, x: sg * 14, y: -1, az: sg * 45, points: pts([14.35, -.65], [13.64, -1.36], 8.7, 180, 120)}),
+    fly('Delay ' + side, 'Delays', 'L2-BUMP', l2, {kg: 520, top: 10, base: 7, site: -2, bsite: -32, x: sg * 10, y: 40, az: 0, points: pts([10, 40.3], [10, 39.3], 10.4, 300, 220)}),
+    {...ground, id: 'Sub ' + side, name: 'Sub ' + side, conf: 'horizontal_stacked', lay: 'end', kg: 237, w: 1.67, base: 0, site: 0, az: 0, x: sg * 4, y: 2, items: subs, ...(sg < 0 ? {mir: 'Sub L'} : {})},
+    {...ground, id: 'FF ' + side, name: 'FF ' + side, group: 'Front fills', conf: 'vertical_stacked', kg: 20, base: 1.4, site: -5, bsite: -5, az: 0, x: sg * 4, y: 2, items: [{k: 'cab', model: 'A10 WIDE', n: 1, joint: null, pan: '55/55', side: '', rear: false, lk: 1, amp: id + 31, nl: 4}]}
+  ];
+};
+const EXAMPLE = {ax: 3, name: 'Example', example: true, sources: demo('L', 1, 0).flatMap((s, i) => [s, demo('R', -1, 100)[i]])};
 
 /* Projeto publicado para a equipe: vai dentro da própria página. Um XML aberto só neste aparelho
    vale até sair uma nova publicação; a publicação mais nova sempre ganha. */

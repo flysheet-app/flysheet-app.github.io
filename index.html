@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-9L4GCmqAqSK/+SWRZAV51qr+zHm3dzh8gh89hJHGqIM=' 'sha256-dRsbf6Xr0pJQjnH8eSXM+lpI11yXV/XfJqCIHpjpdlg='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-9L4GCmqAqSK/+SWRZAV51qr+zHm3dzh8gh89hJHGqIM=' 'sha256-ofnVO8l+cXzq/vn2Ka5GP1Q33xM7wNEUpyAWR5u2sN8='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FlySheet</title>
 <meta name="flysheet" content="web">
 <meta name="description" content="Array angles and rigging data from a Soundvision report, for the crew. Not an official L-Acoustics app.">
@@ -153,7 +153,7 @@ self.FlyLink = (() => {
 <script>
 {
 /* Versão do app: aparece no rodapé. Subir a cada publicação. */
-const VERSION = '1.2.2';
+const VERSION = '1.2.3';
 /* O que mudou, mostrado uma vez em cada aparelho depois da atualização. Trocar a lista a cada VERSION. NEWSE só para o SE. */
 const NEWS = ['Angles tab: the line on the left joins the enclosures linked in parallel, with the circuit number and the amplifier ID when the project has them.', 'K1-SB, KS28 and SB28 show the NL2 output of the DOSUB-LA8 breakout.', 'An arrow points to the enclosure each angle is measured from, and a thick line marks where a chariot ends.', 'Panflex drawing on each enclosure.'],
   NEWSE = 'System engineer: with the PDF report, set the links and amplifier IDs before you create the crew link.';
@@ -685,7 +685,7 @@ function makeLink(sure) {
 function list() {
   if (broken) {
     head(T('Link not opened'), '', false); $('#se').hidden = true;
-    $('#main').innerHTML = '<p id="err" role="alert">' + T('This link is incomplete or was changed. Ask the system engineer to send it again.') + '</p><button class="btn" data-open>' + T('Import from SV report') + '</button><button class="btn" data-go="help">' + T('Help') + '</button>' + legal();
+    $('#main').innerHTML = '<p id="err" role="alert">' + T('This link is incomplete or was changed. Ask the system engineer to send it again.') + '</p><button class="btn" data-go="help">' + T('Help') + '</button>' + legal();
     return;
   }
   head(P.example ? T('Example') : P.name, P.example ? T('Example with fictional values. Do not use on site.') : (P === PUB ? T(WEB ? 'Crew link created on {0}' : 'Published to the crew on {0}', when(PUB.stamp)) : T('Open on this device only')) + (P.exported ? '. ' + T(P.from === 'pdf' ? 'PDF report saved on {0}' : 'Exported on {0}', P.exported) : ''), false);
@@ -707,7 +707,8 @@ function list() {
       '<label class="fld">' + 'Design by' + '<input id="seIn" maxlength="60" autocomplete="name" value="' + esc(seName()) + '"' + (busy ? ' disabled' : '') + '></label>' +
       '<button class="btn pri" data-pub' + (busy ? ' disabled' : '') + '>' + T(busy ? 'Publishing' : P === PUB ? 'Save' : 'Publish') + '</button><button class="btn" data-nopub>' + T('Cancel') + '</button>' :
       '<button class="btn' + (P === PUB ? '' : ' pri') + '" data-askpub>' + (P === PUB ? 'Design by' : T('Publish to the crew')) + '</button>' : '') +
-    '<button class="btn' + (PUB || !P.example ? '' : ' pri') + '" data-open>' + T(P.example ? 'Import from SV report' : 'Import another SV report') + '</button>' +
+    /* No link da equipe não se abre outro arquivo (Eder): quem importa é o SE, no endereço sem projeto. */
+    (WEB && P === PUB ? '' : '<button class="btn' + (PUB || !P.example ? '' : ' pri') + '" data-open>' + T(P.example ? 'Import from SV report' : 'Import another SV report') + '</button>') +
     (P.dump ? '<button class="btn" data-go="campos">' + T('View file fields') + '</button>' : '') + (P === (PUB || EXAMPLE) ? '' : '<button class="btn" data-ex>' + T(PUB ? 'Back to the crew project' : 'Back to the example') + '</button>') +
     '<button class="btn" data-go="help">' + T('Help') + '</button>' +
     legal();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-9L4GCmqAqSK/+SWRZAV51qr+zHm3dzh8gh89hJHGqIM=' 'sha256-WWzLhr1MTA6Lr4MvAZGWl5xFQEw2NE1ZdYTOjLqqUrY='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-9L4GCmqAqSK/+SWRZAV51qr+zHm3dzh8gh89hJHGqIM=' 'sha256-ThGq3IOs7pPoif4duhk0MQiyVWUeBlNHSkbELrBES5g='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FlySheet</title>
 <meta name="flysheet" content="web">
 <meta name="description" content="Array angles and rigging data from a Soundvision report, for the crew. Not an official L-Acoustics app.">
@@ -154,7 +154,7 @@ self.FlyLink = (() => {
 <script>
 {
 /* Versão do app: aparece no rodapé. Subir a cada publicação. */
-const VERSION = '1.2.4';
+const VERSION = '1.2.5';
 /* O que mudou, mostrado uma vez em cada aparelho depois da atualização. Trocar a lista a cada VERSION. NEWSE só para o SE. */
 const NEWS = ['Angles tab: the line on the left joins the enclosures linked in parallel, with the circuit number and the amplifier ID when the project has them.', 'K1-SB, KS28 and SB28 show the NL2 output of the DOSUB-LA8 breakout.', 'An arrow points to the enclosure each angle is measured from, and a thick line marks where a chariot ends.', 'Panflex drawing on each enclosure.'],
   NEWSE = 'System engineer: with the PDF report, set the links and amplifier IDs before you create the crew link.';
@@ -391,10 +391,10 @@ const fly = (name, group, bump, cabs, rg) => ({id: name, name, group, conf: 'ver
 const k2 = [1, 1, 1, 2, 2, 3, 3, 4, 5, 7, 10, null].map(a => ['K2', a]), kara = [1, 1, 2, 2, 3, 4, 5, null].map(a => ['KARA II', a]);
 const pts = (x, y, z, f, b) => [{end: 'front', x, y, z, kg: f}, {end: 'rear', x: x - 1, y, z, kg: b}];
 const rgM = {kg: 900, top: 10, base: 5.8, site: -1, bsite: -40, x: 0, y: 8, az: 90, gap: 1, points: pts(.2, 8, 10.3, 500, 400)}, rgO = {kg: 300, top: 8.5, base: 6.4, site: 0, bsite: -18, x: 0, y: 14, az: 90, gap: 1, points: pts(.2, 14, 8.7, 180, 120)};
-/* Sub cardioide no chão: três KS28 em pé, a 3 virada para trás */
-const gsub = (name, x) => ({id: name, name, group: 'Ground subs', conf: 'horizontal_stacked', lay: 'end', kg: 237, w: 1.67, top: null, base: 0, site: 0, bsite: 0, az: 0, x, y: 2, gap: null, points: [],
-  items: [1, 2, 3].map(n => ({k: 'cab', model: 'KS28', n, joint: null, pan: '', side: '', rear: n === 3}))});
-const EXAMPLE = {ax: 3, name: 'Example', example: true, sources: [fly('Main L', 'Mains', 'K2-BUMP', k2, rgM), fly('Main R', 'Mains', 'K2-BUMP', k2, rgM), fly('Out L', 'Outs', 'M-BUMP', kara, rgO), fly('Out R', 'Outs', 'M-BUMP', kara, rgO), gsub('Sub L', 4), gsub('Sub R', -4)]};
+/* Sub cardioide no chão: três KS28 em pé. O lado R é o espelho do L (Eder): a caixa para trás é a 3 no L e a 1 no R */
+const gsub = (name, x, back) => ({id: name, name, group: 'Ground subs', conf: 'horizontal_stacked', lay: 'end', kg: 237, w: 1.67, top: null, base: 0, site: 0, bsite: 0, az: 0, x, y: 2, gap: null, points: [],
+  items: [1, 2, 3].map(n => ({k: 'cab', model: 'KS28', n, joint: null, pan: '', side: '', rear: n === back}))});
+const EXAMPLE = {ax: 3, name: 'Example', example: true, sources: [fly('Main L', 'Mains', 'K2-BUMP', k2, rgM), fly('Main R', 'Mains', 'K2-BUMP', k2, rgM), fly('Out L', 'Outs', 'M-BUMP', kara, rgO), fly('Out R', 'Outs', 'M-BUMP', kara, rgO), gsub('Sub L', 4, 3), gsub('Sub R', -4, 1)]};
 
 /* Projeto publicado para a equipe: vai dentro da própria página. Um XML aberto só neste aparelho
    vale até sair uma nova publicação; a publicação mais nova sempre ganha. */

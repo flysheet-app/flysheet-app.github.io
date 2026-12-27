@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-lRl93CRmQSLTW+oXAE8Mh4VjHzkmmtxff7DzgyYnm8o=' 'sha256-BjaP2IK74Pgo69TP206to356AwMAv0BxY1nUMn2l2bI='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-lRl93CRmQSLTW+oXAE8Mh4VjHzkmmtxff7DzgyYnm8o=' 'sha256-naKOinFyNN1OdiQ4DIoj73yC7eaGgtfTNy1GEAhyWCQ='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FlySheet</title>
 <meta name="flysheet" content="web">
 <meta name="description" content="Array angles and rigging data from a Soundvision report, for the crew. Not an official L-Acoustics app.">
@@ -154,7 +154,7 @@ self.FlyLink = (() => {
 <script>
 {
 /* Versão do app: aparece no rodapé. Subir a cada publicação. */
-const VERSION = '1.2.9';
+const VERSION = '1.2.10';
 /* O que mudou, mostrado uma vez em cada aparelho depois da atualização. Trocar a lista a cada VERSION. NEWSE só para o SE. */
 const NEWS = ['Angles tab: the line on the left joins the enclosures linked in parallel, with the circuit number and the amplifier ID when the project has them.', 'K1-SB, KS28 and SB28 show the NL4 output of the DOSUB-LA8 breakout.', 'An arrow points to the enclosure each angle is measured from, and a thick line marks where a chariot ends.', 'Panflex drawing on each enclosure.'],
   NEWSE = 'System engineer: with the PDF report, set the links and amplifier IDs before you create the crew link.';
@@ -332,7 +332,6 @@ const WORDS = {
   "Left and right as seen from the audience.": ["Esquerda e direita vistas da plateia.", "Izquierda y derecha vistas desde el público."],
   "Point {0}": ["Ponto {0}", "Punto {0}"],
   "Between points": ["Entre pontos", "Entre puntos"],
-  "Horizontal distance": ["Distância horizontal", "Distancia horizontal"],
   "Total weight": ["Peso total", "Peso total"],
   "Position and aiming": ["Posição e aiming", "Posición y aiming"],
   "Tape at the lowest corner of the last enclosure (front bottom edge)": ["Trena na quina mais baixa da última caixa (borda inferior da frente)", "Cinta métrica en la esquina más baja de la última caja (borde inferior frontal)"],
@@ -967,7 +966,7 @@ function rigging(s) {
     (p.length ? '<h2>' + (p.length === 1 ? 'Single pick point' : 'Pick points') + '</h2>' : fl ? '<p>' + T('This file has no pick points for this array.') + '</p>' : '') + (p.some(m => m.end === 'left') ? '<p class="m">' + T('Left and right as seen from the audience.') + '</p>' : '') +
     p.map((m, i) => '<div class="pt"><span><b>' + (m.end === 'front' ? T('Front') : m.end === 'rear' ? T('Rear') : m.end === 'main' ? hole(m).slice(2).replace(/^./, c => c.toUpperCase()) || T('Point {0}', 1) : m.end === 'pullback' ? T('Pullback') + (m.tag && m.tag !== '1' ? ', ' + esc(m.tag) : '') : m.end === 'left' ? T('Left') : m.end === 'right' ? T('Right') : p.length === 1 ? hole(m) ? '' : T('Load') : T('Point {0}', i + 1)) + (m.end === 'main' || m.end === 'pullback' ? '' : m.end || p.length > 1 ? hole(m) : hole(m).slice(2).replace(/^./, c => c.toUpperCase())) + '</b>' +
       (m.x == null ? '' : 'X ' + dist(m.x, true) + '&ensp;Y ' + dist(m.y, true) + '<br>Z ' + dist(m.z)) + '</span><strong>' + (m.kg == null ? '–' : nf(m.kg * U.w, 0) + ' ' + esc(U.wt)) + '</strong></div>').join('') +
-    big(T('Between points'), s.gap, 2, len, 'Horizontal distance') + (s.kg == null ? '' : '<div class="big"><span>' + T('Total weight') + '</span><strong>' + nf(s.kg * U.w, 0) + ' ' + esc(U.wt) + '</strong></div>') +
+    big(T('Between points'), s.gap, 2, len) + (s.kg == null ? '' : '<div class="big"><span>' + T('Total weight') + '</span><strong>' + nf(s.kg * U.w, 0) + ' ' + esc(U.wt) + '</strong></div>') +
     '<h2>Trim</h2>' + (fl ? big('Top trim', s.top, 2, len) : '') + big('Bottom trim', s.edge ?? s.base, 2, len,
       /* No XML a altura é a da borda inferior da frente da última caixa; só é a quina mais baixa se ela aponta para baixo. */
       !fl ? '' : s.bsite < 0 ? 'Tape at the lowest corner of the last enclosure (front bottom edge)' : 'Tape at the front bottom edge of the last enclosure') +

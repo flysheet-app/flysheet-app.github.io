@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-9L4GCmqAqSK/+SWRZAV51qr+zHm3dzh8gh89hJHGqIM=' 'sha256-ofnVO8l+cXzq/vn2Ka5GP1Q33xM7wNEUpyAWR5u2sN8='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-9L4GCmqAqSK/+SWRZAV51qr+zHm3dzh8gh89hJHGqIM=' 'sha256-WWzLhr1MTA6Lr4MvAZGWl5xFQEw2NE1ZdYTOjLqqUrY='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FlySheet</title>
 <meta name="flysheet" content="web">
 <meta name="description" content="Array angles and rigging data from a Soundvision report, for the crew. Not an official L-Acoustics app.">
@@ -26,6 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 header,main{max-width:640px;margin:auto;padding:14px 16px}
 #top{background:#fff;color:var(--carbon);border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:4}
 #top.home{position:static}
+#sup{overflow-wrap:anywhere}#sup a{color:inherit;font-weight:700}
 #top.home header{position:relative}
 #brand{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:34px;font-weight:700;line-height:1}#brand img{flex:none}
 #legal{margin-top:28px;border-top:1px solid var(--silver);padding-top:12px;font-size:15px;font-weight:700}
@@ -153,7 +154,7 @@ self.FlyLink = (() => {
 <script>
 {
 /* Versão do app: aparece no rodapé. Subir a cada publicação. */
-const VERSION = '1.2.3';
+const VERSION = '1.2.4';
 /* O que mudou, mostrado uma vez em cada aparelho depois da atualização. Trocar a lista a cada VERSION. NEWSE só para o SE. */
 const NEWS = ['Angles tab: the line on the left joins the enclosures linked in parallel, with the circuit number and the amplifier ID when the project has them.', 'K1-SB, KS28 and SB28 show the NL2 output of the DOSUB-LA8 breakout.', 'An arrow points to the enclosure each angle is measured from, and a thick line marks where a chariot ends.', 'Panflex drawing on each enclosure.'],
   NEWSE = 'System engineer: with the PDF report, set the links and amplifier IDs before you create the crew link.';
@@ -290,6 +291,8 @@ const WORDS = {
   "Amplifier ID {0} has more than one front fill circuit ({1}), and only NL2 4 is free.": ["O amplificador ID {0} tem mais de um circuito de front fill ({1}), e só o NL2 4 está livre.", "El amplificador ID {0} tiene más de un circuito de front fill ({1}), y solo la NL2 4 está libre."],
   "No free NL2 output on amplifier ID {0}: {1} uses all four.": ["Sem saída NL2 livre no amplificador ID {0}: {1} usa as quatro.", "Sin salida NL2 libre en el amplificador ID {0}: {1} usa las cuatro."],
   "Enclosures with different Panflex settings cannot be linked.": ["Caixas com Panflex diferente não podem ser ligadas.", "Las cajas con Panflex diferente no se pueden enlazar."],
+  "Support": ["Suporte", "Soporte"],
+  "Problem with the app or a suggestion? Write to {0}. For the values of the project, ask the system engineer.": ["Problema no app ou sugestão? Escreva para {0}. Para os valores do projeto, fale com o SE.", "¿Problema en la app o sugerencia? Escribir a {0}. Para los valores del proyecto, consultar al SE."],
   "links and IDs": ["links e IDs", "enlaces e ID"],
   "amplifier ID": ["ID do amplificador", "ID del amplificador"],
   "NL2 output": ["saída NL2", "salida NL2"],
@@ -389,9 +392,9 @@ const k2 = [1, 1, 1, 2, 2, 3, 3, 4, 5, 7, 10, null].map(a => ['K2', a]), kara = 
 const pts = (x, y, z, f, b) => [{end: 'front', x, y, z, kg: f}, {end: 'rear', x: x - 1, y, z, kg: b}];
 const rgM = {kg: 900, top: 10, base: 5.8, site: -1, bsite: -40, x: 0, y: 8, az: 90, gap: 1, points: pts(.2, 8, 10.3, 500, 400)}, rgO = {kg: 300, top: 8.5, base: 6.4, site: 0, bsite: -18, x: 0, y: 14, az: 90, gap: 1, points: pts(.2, 14, 8.7, 180, 120)};
 /* Sub cardioide no chão: três KS28 em pé, a 3 virada para trás */
-const gsub = (name, y) => ({id: name, name, group: 'Ground subs', conf: 'horizontal_stacked', lay: 'end', kg: 237, w: 1.67, top: null, base: 0, site: 0, bsite: 0, az: 0, x: 2, y, gap: null, points: [],
+const gsub = (name, x) => ({id: name, name, group: 'Ground subs', conf: 'horizontal_stacked', lay: 'end', kg: 237, w: 1.67, top: null, base: 0, site: 0, bsite: 0, az: 0, x, y: 2, gap: null, points: [],
   items: [1, 2, 3].map(n => ({k: 'cab', model: 'KS28', n, joint: null, pan: '', side: '', rear: n === 3}))});
-const EXAMPLE = {ax: 3, name: 'Example', example: true, sources: [fly('Main L', 'Mains', 'K2-BUMP', k2, rgM), fly('Main R', 'Mains', 'K2-BUMP', k2, rgM), fly('Out L', 'Outs', 'M-BUMP', kara, rgO), fly('Out R', 'Outs', 'M-BUMP', kara, rgO), gsub('Sub L', -4), gsub('Sub R', 4)]};
+const EXAMPLE = {ax: 3, name: 'Example', example: true, sources: [fly('Main L', 'Mains', 'K2-BUMP', k2, rgM), fly('Main R', 'Mains', 'K2-BUMP', k2, rgM), fly('Out L', 'Outs', 'M-BUMP', kara, rgO), fly('Out R', 'Outs', 'M-BUMP', kara, rgO), gsub('Sub L', 4), gsub('Sub R', -4)]};
 
 /* Projeto publicado para a equipe: vai dentro da própria página. Um XML aberto só neste aparelho
    vale até sair uma nova publicação; a publicação mais nova sempre ganha. */
@@ -994,10 +997,13 @@ const HELP = {
     ["Antes de volar", ["FlySheet solo muestra lo que hay en el archivo. No calcula cargas ni seguridad.", "Si un valor parece incorrecto, parar y comprobar en Soundvision."]]
   ]
 };
+/* E-mail de suporte criado por Eder */
+const MAIL = 'flysheetapp.support@gmail.com';
 function help() {
   head(T('Help'), 'FlySheet', true);
   $('#main').innerHTML = HELP[lang].map(([t, x], i) => { const l = Array.isArray(x) ? x : WEB ? x.web : x.art, tag = i ? 'ul' : 'ol';
-    return '<h2>' + esc(t) + '</h2><' + tag + ' class="help">' + l.map(y => '<li>' + esc(y) + '</li>').join('') + '</' + tag + '>'; }).join('') + legal();
+    return '<h2>' + esc(t) + '</h2><' + tag + ' class="help">' + l.map(y => '<li>' + esc(y) + '</li>').join('') + '</' + tag + '>'; }).join('') +
+    '<h2>' + T('Support') + '</h2><p id="sup">' + T('Problem with the app or a suggestion? Write to {0}. For the values of the project, ask the system engineer.', '<a href="mailto:' + MAIL + '">' + MAIL + '</a>') + '</p>' + legal();
 }
 
 /* Na versão hospedada o endereço é #<nome>&p=<projeto>&v=<tela>; na do Claude, só #<tela>. */

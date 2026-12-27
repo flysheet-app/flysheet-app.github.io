@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-lRl93CRmQSLTW+oXAE8Mh4VjHzkmmtxff7DzgyYnm8o=' 'sha256-hKO5Fm8HXhqqeFSBw7x+pBFkQXIaBmM0h4FrGjnemI0='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-lRl93CRmQSLTW+oXAE8Mh4VjHzkmmtxff7DzgyYnm8o=' 'sha256-QH/RXYfgmRkM7hQo70Bux6IpdTO3wCPBwNqERqIXwq4='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FlySheet</title>
 <meta name="flysheet" content="web">
 <meta name="description" content="Array angles and rigging data from a Soundvision report, for the crew. Not an official L-Acoustics app.">
@@ -154,7 +154,7 @@ self.FlyLink = (() => {
 <script>
 {
 /* Versão do app: aparece no rodapé. Subir a cada publicação. */
-const VERSION = '1.2.11';
+const VERSION = '1.2.12';
 /* O que mudou, mostrado uma vez em cada aparelho depois da atualização. Trocar a lista a cada VERSION. NEWSE só para o SE. */
 const NEWS = ['Angles tab: the line on the left joins the enclosures linked in parallel, with the circuit number and the amplifier ID when the project has them.', 'K1-SB, KS28 and SB28 show the NL4 output of the DOSUB-LA8 breakout.', 'An arrow points to the enclosure each angle is measured from, and a thick line marks where a chariot ends.', 'Panflex drawing on each enclosure.'],
   NEWSE = 'System engineer: with the PDF report, set the links and amplifier IDs before you create the crew link.';
@@ -400,10 +400,11 @@ const demo = (side, sg, id) => {
   /* Três KS28 em pé, vistos da plateia: o R é o espelho do L com os mesmos números. A caixa para trás fica na NL4 1 e o front fill, com o mesmo ID, na 4. */
   const subs = (sg > 0 ? [1, 2, 3] : [3, 2, 1]).map(n => ({k: 'cab', model: 'KS28', n, joint: null, pan: '', side: '', rear: n === 3, lk: 1, amp: id + 31, nl: 4 - n}));
   const ground = {group: 'Ground subs', bsite: 0, gap: null, points: [], top: null};
+  /* Delay em ponto único: furo 13 da L2-BAR, onde fica o centro de carga deste array com dois pontos (127 kg no furo 1 e 379 kg no 17, site -7.7). */
   return [
     fly('Main ' + side, 'Mains', [['K2-BUMP + 1xK2-BAR hole A', 0]], k2, {kg: 733, top: 10, base: 5.89, site: -1, bsite: -40, x: sg * 8, y: 0, az: 0, gap: 1.2, points: pts([8, .13, 10.17, 330, 0], [8, -1.07, 10.19, 403, 20])}),
     fly('Out ' + side, 'Outs', [['M-BUMP+MBAR hole A', 5]], kara, {kg: 235, top: 8.5, base: 6.51, site: -2.5, bsite: -20.5, x: sg * 14, y: -1, az: sg * 45, gap: .89, points: pts([14.01, -.99, 8.63, 125, 0], [13.38, -1.62, 8.67, 110, 16])}),
-    fly('Delay ' + side, 'Delays', [['L2-BAR hole A', 0], ['L2-BUMP', 10]], l2, {kg: 506, top: 10, base: 6.86, site: -7.7, bsite: -27.7, x: sg * 10, y: 40, az: 0, gap: .95, points: pts([10, 40.02, 10.18, 127, 0], [10, 39.07, 10.31, 379, 16])}),
+    fly('Delay ' + side, 'Delays', [['L2-BAR hole A', 0], ['L2-BUMP', 10]], l2, {kg: 506, top: 10, base: 6.86, site: -7.7, bsite: -27.7, x: sg * 10, y: 40, az: 0, gap: null, points: [{end: '', x: sg * 10, y: 39.31, z: 10.27, kg: 506, hole: 12}]}),
     {...ground, id: 'Sub ' + side, name: 'Sub ' + side, conf: 'horizontal_stacked', lay: 'end', kg: 237, w: 1.67, base: 0, site: 0, az: 0, x: sg * 4, y: 2, items: subs, ...(sg < 0 ? {mir: 'Sub L'} : {})},
     {...ground, id: 'FF ' + side, name: 'FF ' + side, group: 'Front fills', conf: sg > 0 ? 'vertical_stacked_hfleft' : 'vertical_stacked_hfright', lay: '', kg: 20, w: .57, base: 1.35, site: -20, bsite: -20, az: sg * 22, x: sg * 4, y: 2, items: [{k: 'cab', model: 'A10 WIDE', n: 1, joint: null, pan: '35/55', side: sg > 0 ? 'HF Left' : 'HF Right', rear: false, lk: 1, amp: id + 31, nl: 4}]}
   ];

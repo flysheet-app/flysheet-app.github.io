@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-lRl93CRmQSLTW+oXAE8Mh4VjHzkmmtxff7DzgyYnm8o=' 'sha256-B57O/47UelQLuafPutUbpM6GBbyMb3xQ3+XtVSTzaW0='; style-src 'unsafe-inline'; img-src data: 'self'; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-lRl93CRmQSLTW+oXAE8Mh4VjHzkmmtxff7DzgyYnm8o=' 'sha256-jLwNZ9G5hhpxbfjo4a1n05u7aZtj37lZeSt3q1BdQmk='; style-src 'unsafe-inline'; img-src data: 'self' https://flysheetapp.goatcounter.com/count; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FlySheet</title>
 <meta name="flysheet" content="web">
 <meta name="description" content="Array angles and rigging data from a Soundvision report, for the crew. Not an official L-Acoustics app.">
@@ -158,7 +158,7 @@ self.FlyLink = (() => {
 <script>
 {
 /* Versão do app: aparece no rodapé. Subir a cada publicação. */
-const VERSION = '1.2.14';
+const VERSION = '1.2.15';
 /* O que mudou, mostrado uma vez em cada aparelho depois da atualização. Trocar a lista a cada VERSION. NEWSE só para o SE. */
 const NEWS = ['Angles tab: the line on the left joins the enclosures linked in parallel, with the circuit number and the amplifier ID when the project has them.', 'K1-SB, KS28 and SB28 show the NL4 output of the DOSUB-LA8 breakout.', 'An arrow points to the enclosure each angle is measured from, and a thick line marks where a chariot ends.', 'Panflex drawing on each enclosure.'],
   NEWSE = 'System engineer: with the PDF report, set the links and amplifier IDs before you create the crew link.';
@@ -197,6 +197,7 @@ const WORDS = {
   "Angles": ["Ângulos", "Ángulos"],
   "Links": ["Links", "Enlaces"],
   "IDs": ["IDs", "ID"],
+  "FlySheet counts how many times the site is opened. The name and the content of the project are never sent.": ["O FlySheet conta quantas vezes o site é aberto. O nome e o conteúdo do projeto nunca são enviados.", "FlySheet cuenta cuántas veces se abre el sitio. El nombre y el contenido del proyecto nunca se envían."],
   "Show on this screen": ["Mostrar nesta tela", "Mostrar en esta pantalla"],
   "Array": ["Array", "Array"],
   "Back": ["Voltar", "Volver"],
@@ -1073,7 +1074,7 @@ function help() {
   head(T('Help'), 'FlySheet', true);
   $('#main').innerHTML = HELP[lang].map(([t, x], i) => { const l = Array.isArray(x) ? x : WEB ? x.web : x.art, tag = i ? 'ul' : 'ol';
     return '<h2>' + esc(t) + '</h2><' + tag + ' class="help">' + l.map(y => '<li>' + esc(y) + '</li>').join('') + '</' + tag + '>'; }).join('') +
-    '<h2>' + T('Support') + '</h2><p id="sup">' + T('Problem with the app or a suggestion? Write to {0}. For the values of the project, ask the system engineer.', '<a href="mailto:' + MAIL + '">' + MAIL + '</a>') + '</p>' + legal();
+    '<h2>' + T('Support') + '</h2><p id="sup">' + T('Problem with the app or a suggestion? Write to {0}. For the values of the project, ask the system engineer.', '<a href="mailto:' + MAIL + '">' + MAIL + '</a>') + '</p>' + (WEB ? '<p>' + T('FlySheet counts how many times the site is opened. The name and the content of the project are never sent.') + '</p>' : '') + legal();
 }
 
 /* Na versão hospedada o endereço é #<nome>&p=<projeto>&v=<tela>; na do Claude, só #<tela>. */
@@ -1126,6 +1127,9 @@ $('#file').addEventListener('change', async e => {
 });
 render();
 if (WEB && 'serviceWorker' in navigator && location.protocol === 'https:' || WEB && location.hostname === 'localhost') navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { offline = true; if (!cur() && document.activeElement?.id !== 'seIn') render(); }).catch(() => {});
+
+/* Contagem de visitas (GoatCounter, conta de Eder): só diz que o app abriu. O endereço, com o projeto, nunca vai junto. */
+if (WEB && location.hostname === 'flysheet-app.github.io' && !navigator.webdriver) new Image().src = 'https://flysheetapp.goatcounter.com/count?p=/app&t=App&rnd=' + Date.now();
 
 /* Aviso depois da atualização: uma vez por aparelho, e nunca no primeiro uso. */
 const SEEN = 'flysheet.version.v1';

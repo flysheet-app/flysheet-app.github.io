@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-qVZPG5S8F5hmiGT7Y/OhTt7nCcio2tgoLLkRdYvgIMw=' 'sha256-H4hj6wQ8cZEVzaE8Cgha/YqLer+B1n5CdaSksUowMFk='; style-src 'unsafe-inline'; img-src data: 'self' https://flysheetapp.goatcounter.com/count; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-w7NPLp9edNTX1k4BysegwBlUxsQGQU1CGFx7U9aHXd8=' 'sha256-qVZPG5S8F5hmiGT7Y/OhTt7nCcio2tgoLLkRdYvgIMw=' 'sha256-ZZPUc6rFHWutxf0Y2lbm2wHbo8dmGyOkMfwcP9Se/RQ='; style-src 'unsafe-inline'; img-src data: 'self' https://flysheetapp.goatcounter.com/count; font-src data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <title>FlySheet</title>
 <meta name="flysheet" content="web">
 <meta name="description" content="Array angles and rigging data from a Soundvision report, for the crew. Not an official L-Acoustics app.">
@@ -212,7 +212,7 @@ self.FlyLink = (() => {
 <script>
 {
 /* Versão do app: aparece no rodapé. Subir a cada publicação. */
-const VERSION = '1.2.29';
+const VERSION = '1.2.30';
 /* O que mudou, mostrado uma vez em cada aparelho que já usou o app antes da NEWSV. Ao trocar a lista, trocar a NEWSV pela VERSION. */
 const NEWSV = '1.2.26', NEWS = ['Panflex is now shown in FRONT VIEW. Soundvision shows it from behind, so left and right are swapped here.', 'New Panflex drawing on each enclosure.', 'Switches in the Angles tab: choose to see links, IDs, Panflex and angles.'];
 const $ = s => document.querySelector(s);
@@ -238,6 +238,9 @@ const WORDS = {
   "The crew link for {0} is ready. If the project changes, create and send a new one.": ["O link da equipe para {0} está pronto. Se o projeto mudar, crie e envie um novo.", "El enlace del equipo para {0} está listo. Si el proyecto cambia, crear y enviar uno nuevo."],
   "Share link": ["Compartilhar link", "Compartir enlace"],
   "Long link: {0} characters. WhatsApp on Android may cut it. Send it by e-mail and check that it opens on an Android phone.": ["Link longo: {0} caracteres. O WhatsApp no Android pode cortar. Mande por e-mail e confira se abre em um Android.", "Enlace largo: {0} caracteres. WhatsApp en Android puede cortarlo. Envíalo por correo y comprueba que se abre en un Android."],
+  "Copy for e-mail": ["Copiar para e-mail", "Copiar para correo"],
+  "Open {0} in FlySheet": ["Abrir {0} no FlySheet", "Abrir {0} en FlySheet"],
+  "Copied. Paste it in the e-mail.": ["Copiado. Cole no e-mail.", "Copiado. Pégalo en el correo."],
   "Copy link": ["Copiar link", "Copiar enlace"],
   "Link copied": ["Link copiado", "Enlace copiado"],
   "Crew link": ["Link da equipe", "Enlace del equipo"],
@@ -745,8 +748,18 @@ const share = () => link ? '<p>' + T('The crew link for {0} is ready. If the pro
     '<label class="fld">' + T('Crew link') + '<input id="linkOut" readonly value="' + esc(link) + '"></label>' +
     /* No Android, um link enviado por WhatsApp chegou cortado na letra 4096. */
     (link.length > 4000 ? '<p class="pf" id="longLink">' + T('Long link: {0} characters. WhatsApp on Android may cut it. Send it by e-mail and check that it opens on an Android phone.', link.length) + '</p>' : '') +
-    (navigator.share ? '<button class="btn pri" data-share>' + T('Share link') + '</button>' : '') + '<button class="btn' + (navigator.share ? '' : ' pri') + '" data-copylink>' + T('Copy link') + '</button>' :
+    (navigator.share ? '<button class="btn pri" data-share>' + T('Share link') + '</button>' : '') + '<button class="btn' + (navigator.share ? '' : ' pri') + '" data-copylink>' + T('Copy link') + '</button><button class="btn" data-copymail>' + T('Copy for e-mail') + '</button>' :
   (P.from === 'pdf' && P.sources.some(canEdit) ? '<p class="m">' + T('Optional: open an array to set its links and amplifier IDs before you create the crew link.') + '</p>' : '') + '<button class="btn pri" data-link>' + T('Create crew link') + '</button>';
+/* No e-mail o link vai por trás de um texto curto. Onde só cabe texto simples, cola o link inteiro. */
+async function mailLink() {
+  const html = '<a href="' + esc(link) + '">' + T('Open {0} in FlySheet', esc(P.name)) + '</a>', bl = (t, d) => new Blob([d], {type: t});
+  try { await navigator.clipboard.write([new ClipboardItem({'text/html': bl('text/html', html), 'text/plain': bl('text/plain', link)})]); }
+  catch (e) {
+    const put = v => { v.clipboardData.setData('text/html', html); v.clipboardData.setData('text/plain', link); v.preventDefault(); };
+    document.addEventListener('copy', put, {once: true}); $('#linkOut').select();
+    const ok = document.execCommand('copy'); document.removeEventListener('copy', put); if (!ok) throw e;
+  }
+}
 /* O nome fica no alto da página, sempre visível para o SE, e aparece no cabeçalho enquanto é digitado */
 const design = () => '<label class="fld">Design by<input id="seIn" maxlength="60" autocomplete="name" value="' + esc(P.se) + '"></label><p id="seErr" role="alert" hidden>' + T('Type your name in Design by to create the link.') + '</p>';
 function typeName(v) {
@@ -1181,6 +1194,7 @@ $('#main').addEventListener('click', e => {
   if (D.j) { const j = joints(s)[D.j]; if (on(j)) delete ticks[j.key]; else ticks[j.key] = j.sig; warned = !save('montagem.ticks.v1', ticks); }
   if ('link' in D) return makeLink();
   if ('share' in D) return navigator.share({title: 'FlySheet: ' + P.name, url: link}).catch(() => {});
+  if ('copymail' in D) { mailLink().then(() => { b.textContent = T('Copied. Paste it in the e-mail.'); }, () => { b.textContent = T('Could not copy. Select the link above and copy it.'); }); return; }
   if ('copylink' in D) { const o = $('#linkOut'); o.select(); Promise.resolve(navigator.clipboard?.writeText(link) ?? Promise.reject()).then(() => { b.textContent = T('Link copied'); }, () => { b.textContent = T('Could not copy. Select the link above and copy it.'); }); return; }
   if ('askpub' in D) asking = true;
   if ('nopub' in D) { asking = false; se = null; }
